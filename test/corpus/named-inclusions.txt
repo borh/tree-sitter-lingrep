@@ -1,0 +1,81 @@
+==================
+Named fragment instances and qualified capture references
+==================
+
+fragment F := (?<v> [upos=VERB]).
+key: [$left::v.unidic.lemma, $right::v.span.text]
+p := @F::left [] @F::right.
+
+---
+
+(source_file
+  (pattern_definition
+    kind: (definition_kind)
+    name: (identifier)
+    pattern: (named_group
+      name: (identifier)
+      pattern: (node_pattern
+        (attribute
+          attribute: (attribute_key)
+          operator: (attribute_operator)
+          value: (value)))))
+  (key_entry
+    key: (identifier)
+    value: (key_projection_list
+      (capture_key_projection
+        capture: (capture_reference
+          instance: (identifier)
+          name: (identifier))
+        attribute: (attribute_key))
+      (capture_key_projection
+        capture: (capture_reference
+          instance: (identifier)
+          name: (identifier))
+        component: (capture_component)
+        attribute: (attribute_key))))
+  (pattern_definition
+    name: (identifier)
+    pattern: (pattern_sequence
+      (named_pattern_reference
+        name: (identifier)
+        instance: (identifier))
+      (node_pattern)
+      (named_pattern_reference
+        name: (identifier)
+        instance: (identifier)))))
+
+==================
+A named inclusion is distinct from bare tokens after a reference
+==================
+
+fragment F := (?<x> []).
+literal_words := @F as left.
+equal_words := @F::left [] same_as($left::x).
+
+---
+
+(source_file
+  (pattern_definition
+    (definition_kind)
+    (identifier)
+    (named_group
+      (identifier)
+      (node_pattern)))
+  (pattern_definition
+    (identifier)
+    (pattern_sequence
+      (pattern_reference
+        (identifier))
+      (bare_element)
+      (bare_element)))
+  (pattern_definition
+    (identifier)
+    (pattern_sequence
+      (named_pattern_reference
+        (identifier)
+        (identifier))
+      (node_pattern)
+      (same_as
+        (capture_reference
+          (identifier)
+          (identifier))))))

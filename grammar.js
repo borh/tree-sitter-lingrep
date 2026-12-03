@@ -57,6 +57,7 @@ export default grammar({
       // `[text=measure]` stay legal.
       alias($.identifier, $.bare_element),
       $.pattern_reference,
+      $.named_pattern_reference,
       $.parenthesized_pattern,
       $.named_group,
       $.sentence_start,
@@ -611,6 +612,8 @@ export default grammar({
 
     pattern_reference: $ => seq('@', field('name', $.identifier)),
 
+    named_pattern_reference: $ => seq('@', field('name', $.identifier), '::', field('instance', $.identifier)),
+
     sentence_start: $ => '^',
 
     sentence_end: $ => '$',
@@ -645,7 +648,7 @@ export default grammar({
       ')'
     ),
 
-    capture_reference: $ => seq('$', field('name', $.identifier)),
+    capture_reference: $ => seq('$', optional(seq(field('instance', $.identifier), '::')), field('name', $.identifier)),
 
     quantifier: $ => choice(
       '+',
