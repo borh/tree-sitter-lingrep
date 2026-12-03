@@ -2159,6 +2159,10 @@
               {
                 "type": "SYMBOL",
                 "name": "capture_reference"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "qualified_capture_name"
               }
             ]
           }
@@ -3937,6 +3941,31 @@
               "type": "BLANK"
             }
           ]
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        }
+      ]
+    },
+    "qualified_capture_name": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "instance",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "::"
         },
         {
           "type": "FIELD",

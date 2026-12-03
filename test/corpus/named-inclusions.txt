@@ -79,3 +79,37 @@ equal_words := @F::left [] same_as($left::x).
         (capture_reference
           (identifier)
           (identifier))))))
+
+==================
+A presence tag may name an instance capture
+==================
+
+tags: {voice: {left::v: "active"}}
+fragment F := (?<v> []).
+p := @F::left.
+
+---
+
+(source_file
+  (metadata_entry
+    key: (identifier)
+    value: (metadata_map
+      (metadata_map_entry
+        key: (identifier)
+        value: (metadata_map
+          (metadata_map_entry
+            key: (qualified_capture_name
+              instance: (identifier)
+              name: (identifier))
+            value: (metadata_string))))))
+  (pattern_definition
+    kind: (definition_kind)
+    name: (identifier)
+    pattern: (named_group
+      name: (identifier)
+      pattern: (node_pattern)))
+  (pattern_definition
+    name: (identifier)
+    pattern: (named_pattern_reference
+      name: (identifier)
+      instance: (identifier))))

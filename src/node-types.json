@@ -1469,6 +1469,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "qualified_capture_name",
+            "named": true
           }
         ]
       },
@@ -2594,6 +2598,32 @@
       "scope": {
         "multiple": false,
         "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "qualified_capture_name",
+    "named": true,
+    "fields": {
+      "instance": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
         "types": [
           {
             "type": "identifier",

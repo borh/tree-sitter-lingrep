@@ -339,7 +339,7 @@ export default grammar({
     // schemas. Compiler-owned `key:` projections use `key_projection_list`
     // above and never pass through this generic representation.
     metadata_map_entry: $ => seq(
-      field('key', choice($.identifier, $.capture_reference)),
+      field('key', choice($.identifier, $.capture_reference, $.qualified_capture_name)),
       ':',
       field('value', $._metadata_value)
     ),
@@ -649,6 +649,8 @@ export default grammar({
     ),
 
     capture_reference: $ => seq('$', optional(seq(field('instance', $.identifier), '::')), field('name', $.identifier)),
+
+    qualified_capture_name: $ => seq(field('instance', $.identifier), '::', field('name', $.identifier)),
 
     quantifier: $ => choice(
       '+',
