@@ -1,0 +1,68 @@
+==================
+Literal parameters and scalar value variables
+==================
+
+test aux(ending) := lemma=${ending}.
+fragment tail(ending) := [@aux(居る)] [lemma=${ending}].
+p := @tail(置く)::aspect [lemma=?form & upos=VERB].
+q := @tail(見る).
+
+---
+
+(source_file
+  (test_definition
+    name: (identifier)
+    parameter: (identifier)
+    body: (attribute
+      attribute: (attribute_key)
+      operator: (attribute_operator)
+      value: (literal_parameter)))
+  (pattern_definition
+    kind: (definition_kind)
+    name: (identifier)
+    parameter: (identifier)
+    pattern: (pattern_sequence
+      (node_pattern
+        (test_reference name: (identifier) argument: (value)))
+      (node_pattern
+        (attribute
+          attribute: (attribute_key)
+          operator: (attribute_operator)
+          value: (literal_parameter)))))
+  (pattern_definition
+    name: (identifier)
+    pattern: (pattern_sequence
+      (named_pattern_reference name: (identifier) argument: (value) instance: (identifier))
+      (node_pattern
+        (attribute_conjunction
+          (attribute
+            attribute: (attribute_key)
+            operator: (attribute_operator)
+            value: (value_variable))
+          (attribute
+            attribute: (attribute_key)
+            operator: (attribute_operator)
+            value: (value))))))
+  (pattern_definition
+    name: (identifier)
+    pattern: (pattern_reference name: (identifier) argument: (value))))
+
+=============================
+Variable token ends at a scalar value boundary
+=============================
+p := [lemma=?value] [lemma=?value-suffix].
+---
+(source_file
+  (pattern_definition
+    name: (identifier)
+    pattern: (pattern_sequence
+      (node_pattern
+        (attribute
+          attribute: (attribute_key)
+          operator: (attribute_operator)
+          value: (value_variable)))
+      (node_pattern
+        (attribute
+          attribute: (attribute_key)
+          operator: (attribute_operator)
+          value: (value))))))
