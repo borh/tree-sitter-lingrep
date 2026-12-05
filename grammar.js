@@ -535,7 +535,7 @@ export default grammar({
         ...operand
       );
       return choice(
-        form($._scalar_attribute_operator, field('value', choice($.value, $.literal_parameter))),
+        form($._scalar_attribute_operator, field('value', choice($.value, $.literal_parameter, $.value_variable))),
         form($._set_attribute_operator, setOperand($)),
         form(
           $._near_attribute_operator,
@@ -593,6 +593,8 @@ export default grammar({
     ),
 
     literal_parameter: _ => token(prec(2, /\$\{[a-zA-Z_][a-zA-Z_0-9]*\}/)),
+
+    value_variable: _ => token(prec(2, /\$\{\?[a-zA-Z_][a-zA-Z_0-9]*\}/)),
 
     regex: $ => {
       const escapeChar = '\\';

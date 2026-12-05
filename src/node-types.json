@@ -369,6 +369,10 @@
           {
             "type": "value",
             "named": true
+          },
+          {
+            "type": "value_variable",
+            "named": true
           }
         ]
       },
@@ -4083,6 +4087,10 @@
   {
     "type": "use",
     "named": false
+  },
+  {
+    "type": "value_variable",
+    "named": true
   },
   {
     "type": "vectors",

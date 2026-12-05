@@ -3170,6 +3170,10 @@
                   {
                     "type": "SYMBOL",
                     "name": "literal_parameter"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "value_variable"
                   }
                 ]
               }
@@ -3617,6 +3621,17 @@
         "content": {
           "type": "PATTERN",
           "value": "\\$\\{[a-zA-Z_][a-zA-Z_0-9]*\\}"
+        }
+      }
+    },
+    "value_variable": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 2,
+        "content": {
+          "type": "PATTERN",
+          "value": "\\$\\{\\?[a-zA-Z_][a-zA-Z_0-9]*\\}"
         }
       }
     },
