@@ -363,6 +363,10 @@
         "required": false,
         "types": [
           {
+            "type": "literal_parameter",
+            "named": true
+          },
+          {
             "type": "value",
             "named": true
           }
@@ -1651,6 +1655,16 @@
     "type": "named_pattern_reference",
     "named": true,
     "fields": {
+      "argument": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "value",
+            "named": true
+          }
+        ]
+      },
       "instance": {
         "multiple": false,
         "required": true,
@@ -2080,6 +2094,16 @@
           }
         ]
       },
+      "parameter": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
       "pattern": {
         "multiple": false,
         "required": true,
@@ -2174,6 +2198,16 @@
     "type": "pattern_reference",
     "named": true,
     "fields": {
+      "argument": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "value",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -3309,6 +3343,16 @@
             "named": true
           }
         ]
+      },
+      "parameter": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
       }
     }
   },
@@ -3366,6 +3410,16 @@
     "type": "test_reference",
     "named": true,
     "fields": {
+      "argument": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "value",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -3638,6 +3692,10 @@
     "named": false
   },
   {
+    "type": "(=",
+    "named": false
+  },
+  {
     "type": "(?<",
     "named": false
   },
@@ -3877,6 +3935,10 @@
   {
     "type": "links",
     "named": false
+  },
+  {
+    "type": "literal_parameter",
+    "named": true
   },
   {
     "type": "match",

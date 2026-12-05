@@ -1,0 +1,70 @@
+==================
+Literal parameters in tests and fragments
+==================
+
+test aux(ending) := lemma=${ending}.
+fragment aspect(ending) := [lemma=${ending}].
+p := [@aux(=仕舞う)] @aspect(=置く)::ending @aspect(=行く).
+
+---
+
+(source_file
+  (test_definition
+    name: (identifier)
+    parameter: (identifier)
+    body: (attribute
+      attribute: (attribute_key)
+      operator: (attribute_operator)
+      value: (literal_parameter)))
+  (pattern_definition
+    kind: (definition_kind)
+    name: (identifier)
+    parameter: (identifier)
+    pattern: (node_pattern
+      (attribute
+        attribute: (attribute_key)
+        operator: (attribute_operator)
+        value: (literal_parameter))))
+  (pattern_definition
+    name: (identifier)
+    pattern: (pattern_sequence
+      (node_pattern
+        (test_reference
+          name: (identifier)
+          argument: (value)))
+      (named_pattern_reference
+        name: (identifier)
+        argument: (value)
+        instance: (identifier))
+      (pattern_reference
+        name: (identifier)
+        argument: (value)))))
+
+==================
+A reference followed by a quantified group and literal question marks
+==================
+
+fragment f := 猫.
+p := @f(犬)+ [lemma=?value].
+
+---
+
+(source_file
+  (pattern_definition
+    kind: (definition_kind)
+    name: (identifier)
+    pattern: (bare_element))
+  (pattern_definition
+    name: (identifier)
+    pattern: (pattern_sequence
+      (pattern_reference
+        name: (identifier))
+      (quantified_pattern
+        (parenthesized_pattern
+          (bare_element))
+        (quantifier))
+      (node_pattern
+        (attribute
+          attribute: (attribute_key)
+          operator: (attribute_operator)
+          value: (value))))))

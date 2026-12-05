@@ -135,7 +135,7 @@ export default grammar({
     // identifiers legal in metadata, where string values are always quoted.
     _policy_value: $ => choice(
       $.metadata_string, $.metadata_number, $.metadata_boolean,
-      $.policy_enum, $.pattern_reference, $.group_ref,
+      $.policy_enum, alias($._policy_pattern_reference, $.pattern_reference), $.group_ref,
       $.policy_list, $.policy_map
     ),
 
@@ -147,6 +147,8 @@ export default grammar({
 
     group_ref: $ => seq('%', field('name', $.identifier)),
     policy_enum: $ => $.identifier,
+
+    _policy_pattern_reference: $ => seq('@', field('name', $.identifier)),
 
     schema_entry: $ => seq(
       optional(field('visibility', $.definition_kind)),
@@ -356,7 +358,7 @@ export default grammar({
     // `[text=where]` a legal bracketed value, exactly like the four
     // lookaround names.
     pattern_definition: $ => choice(
-      seq(field('kind', $.definition_kind), field('name', $.identifier), ...definitionBody($)),
+      seq(field('kind', $.definition_kind), field('name', $.identifier), optional($._parameter), ...definitionBody($)),
       seq(field('name', $._definition_name), ...definitionBody($))
     ),
 
@@ -402,6 +404,7 @@ export default grammar({
     test_definition: $ => seq(
       'test',
       field('name', $.identifier),
+      optional($._parameter),
       ':=',
       field('body', $._test),
       '.'
@@ -411,7 +414,11 @@ export default grammar({
     // the same reason: position decides the kind. Inside `[…]` a reference can
     // only be a test, so this is a distinction the parser makes rather than a
     // guess it encodes.
-    test_reference: $ => seq('@', field('name', $.identifier)),
+    test_reference: $ => seq('@', field('name', $.identifier), optional($._argument)),
+
+    _parameter: $ => seq('(', field('parameter', $.identifier), ')'),
+
+    _argument: $ => seq(token.immediate('(='), field('argument', $.value), ')'),
 
     // A group derives `%group` membership from a metadata predicate instead
     // of a per-definition `groups:` list. It names a selection over the
@@ -528,7 +535,7 @@ export default grammar({
         ...operand
       );
       return choice(
-        form($._scalar_attribute_operator, field('value', $.value)),
+        form($._scalar_attribute_operator, field('value', choice($.value, $.literal_parameter))),
         form($._set_attribute_operator, setOperand($)),
         form(
           $._near_attribute_operator,
@@ -585,6 +592,8 @@ export default grammar({
       /[^\]()\s&;,.{}]+/
     ),
 
+    literal_parameter: _ => token(prec(2, /\$\{[a-zA-Z_][a-zA-Z_0-9]*\}/)),
+
     regex: $ => {
       const escapeChar = '\\';
       // Precedence over `value`'s catch-all token: otherwise a tight regex
@@ -610,9 +619,9 @@ export default grammar({
       ')'
     ),
 
-    pattern_reference: $ => seq('@', field('name', $.identifier)),
+    pattern_reference: $ => seq('@', field('name', $.identifier), optional($._argument)),
 
-    named_pattern_reference: $ => seq('@', field('name', $.identifier), '::', field('instance', $.identifier)),
+    named_pattern_reference: $ => seq('@', field('name', $.identifier), optional($._argument), '::', field('instance', $.identifier)),
 
     sentence_start: $ => '^',
 
