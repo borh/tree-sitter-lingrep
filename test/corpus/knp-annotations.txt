@@ -1,0 +1,79 @@
+=========================================================
+Properties on spans, relation edges, and alternate readings
+=========================================================
+
+parallel := (?<d> []) (?<h> [])
+  where span(bunsetsu, $h.head -["P"]-> $d.head[feature="並列"]).
+omitted := (?<p> []) where relation(pas, $p.head -["ヲ" & argument_type=O as $edge]-> _).
+noun := (?<w> []) where alternate($w, [lemma="北" & juman.posid=6]).
+
+---
+
+(source_file
+  (pattern_definition
+    (identifier)
+    (pattern_sequence
+      (named_group
+        (identifier)
+        (node_pattern))
+      (named_group
+        (identifier)
+        (node_pattern)))
+    (where_clause
+      (span_constraint
+        (span_layer_name
+          (identifier))
+        (span_operand
+          (capture_reference
+            (identifier))
+          (identifier))
+        (metadata_string)
+        (span_operand
+          (capture_reference
+            (identifier))
+          (identifier)
+          (annotation_selector
+            (annotation_test
+              (span_layer_name
+                (identifier))
+              (metadata_string)))))))
+  (pattern_definition
+    (identifier)
+    (named_group
+      (identifier)
+      (node_pattern))
+    (where_clause
+      (document_relation_constraint
+        (span_layer_name
+          (identifier))
+        (span_operand
+          (capture_reference
+            (identifier))
+          (identifier))
+        (metadata_string)
+        (annotation_test
+          (span_layer_name
+            (identifier))
+          (identifier))
+        (capture_reference
+          (identifier))
+        (anonymous_dependency_node))))
+  (pattern_definition
+    (identifier)
+    (named_group
+      (identifier)
+      (node_pattern))
+    (where_clause
+      (alternate_reading_constraint
+        (capture_reference
+          (identifier))
+        (annotation_selector
+          (annotation_test
+            (span_layer_name
+              (identifier))
+            (metadata_string))
+          (annotation_test
+            (span_layer_name
+              (identifier)
+              (identifier))
+            (metadata_number)))))))

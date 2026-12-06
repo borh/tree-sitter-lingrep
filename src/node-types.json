@@ -1,5 +1,31 @@
 [
   {
+    "type": "alternate_reading_constraint",
+    "named": true,
+    "fields": {
+      "capture": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "capture_reference",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "annotation_selector",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "alternation",
     "named": true,
     "fields": {},
@@ -219,6 +245,56 @@
         "types": [
           {
             "type": "sudachi_split",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "annotation_selector",
+    "named": true,
+    "fields": {
+      "property": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "annotation_test",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "annotation_test",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "span_layer_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "metadata_number",
+            "named": true
+          },
+          {
+            "type": "metadata_string",
             "named": true
           }
         ]
@@ -756,6 +832,16 @@
           },
           {
             "type": "span_layer_name",
+            "named": true
+          }
+        ]
+      },
+      "property": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "annotation_test",
             "named": true
           }
         ]
@@ -3298,6 +3384,16 @@
     "type": "span_constraint",
     "named": true,
     "fields": {
+      "edge_label": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "metadata_string",
+            "named": true
+          }
+        ]
+      },
       "layer": {
         "multiple": false,
         "required": true,
@@ -3377,6 +3473,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "annotation_selector",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -3708,6 +3814,10 @@
         "required": true,
         "types": [
           {
+            "type": "alternate_reading_constraint",
+            "named": true
+          },
+          {
             "type": "attribute_comparison",
             "named": true
           },
@@ -3869,6 +3979,10 @@
   },
   {
     "type": "all",
+    "named": false
+  },
+  {
+    "type": "alternate",
     "named": false
   },
   {

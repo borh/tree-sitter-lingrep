@@ -693,7 +693,7 @@ export default grammar({
 
     where_clause: $ => seq(
       'where',
-      commaSep1(field('constraint', choice($.relation_constraint, $.order_constraint, $.attribute_comparison, $.span_constraint, $.document_relation_constraint)))
+      commaSep1(field('constraint', choice($.relation_constraint, $.order_constraint, $.attribute_comparison, $.span_constraint, $.document_relation_constraint, $.alternate_reading_constraint)))
     ),
 
     attribute_comparison: $ => seq(
@@ -712,13 +712,17 @@ export default grammar({
 
     span_constraint: $ => seq(
       'span', '(', field('layer', choice($.span_layer_name, $.metadata_string)), ',',
-      field('operand', $.span_operand), repeat(seq('->', field('operand', $.span_operand))), ')'
+      field('operand', $.span_operand), repeat(seq(
+        choice('->', seq('-[', field('edge_label', $.metadata_string), ']->')),
+        field('operand', $.span_operand)
+      )), ')'
     ),
 
     document_relation_constraint: $ => seq(
       'relation', '(', field('layer', choice($.span_layer_name, $.metadata_string)), ',',
       field('source', $._document_relation_endpoint), '-[',
       field('label', choice($.metadata_string, $.any_relation)),
+      repeat(seq('&', field('property', $.annotation_test))),
       optional(seq('as', field('edge', $.capture_reference))),
       ']->', field('target', $._document_relation_endpoint), ')'
     ),
@@ -732,7 +736,20 @@ export default grammar({
     span_operand: $ => seq(
       field('capture', $.capture_reference),
       optional(seq('.', field('position', $.identifier))),
-      optional(seq('@', field('label', choice($.identifier, $.metadata_string))))
+      optional(seq('@', field('label', choice($.identifier, $.metadata_string)))),
+      optional($.annotation_selector)
+    ),
+
+    alternate_reading_constraint: $ => seq(
+      'alternate', '(', field('capture', $.capture_reference), ',', $.annotation_selector, ')'
+    ),
+
+    annotation_selector: $ => seq(
+      '[', field('property', $.annotation_test), repeat(seq('&', field('property', $.annotation_test))), ']'
+    ),
+
+    annotation_test: $ => seq(
+      field('key', $.span_layer_name), '=', field('value', choice($.metadata_string, $.identifier, $.metadata_number))
     ),
 
     // `$a < $b < $c` requires each named node to precede the next in
