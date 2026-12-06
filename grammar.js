@@ -693,7 +693,7 @@ export default grammar({
 
     where_clause: $ => seq(
       'where',
-      commaSep1(field('constraint', choice($.relation_constraint, $.order_constraint, $.attribute_comparison, $.span_constraint)))
+      commaSep1(field('constraint', choice($.relation_constraint, $.order_constraint, $.attribute_comparison, $.span_constraint, $.document_relation_constraint)))
     ),
 
     attribute_comparison: $ => seq(
@@ -713,6 +713,18 @@ export default grammar({
     span_constraint: $ => seq(
       'span', '(', field('layer', choice($.span_layer_name, $.metadata_string)), ',',
       field('operand', $.span_operand), repeat(seq('->', field('operand', $.span_operand))), ')'
+    ),
+
+    document_relation_constraint: $ => seq(
+      'relation', '(', field('layer', choice($.span_layer_name, $.metadata_string)), ',',
+      field('source', $._document_relation_endpoint), '-[',
+      field('label', choice($.metadata_string, $.any_relation)),
+      optional(seq('as', field('edge', $.capture_reference))),
+      ']->', field('target', $._document_relation_endpoint), ')'
+    ),
+
+    _document_relation_endpoint: $ => choice(
+      $.span_operand, $.graph_node_binding, $.anonymous_dependency_node
     ),
 
     span_layer_name: $ => seq($.identifier, repeat(seq('.', $.identifier))),

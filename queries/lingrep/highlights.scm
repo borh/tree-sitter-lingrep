@@ -216,6 +216,9 @@
 (any_relation) @constant.builtin
 
 (span_constraint "span" @keyword)
+(document_relation_constraint "relation" @keyword)
+(document_relation_constraint ["-[" "]->"] @operator)
+(document_relation_constraint layer: (span_layer_name) @property)
 (span_constraint "->" @operator)
 ((tree_source layer: (span_layer_name) @constant.builtin)
  (#any-of? @constant.builtin "word" "bunsetsu"))

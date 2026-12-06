@@ -1,0 +1,55 @@
+=========================================================
+Document relation constraints bind remote endpoints
+=========================================================
+
+object := (?<p> [lemma=頼む])
+  where relation(pas, $p.head -["ヲ" as $role]-> (?<argument> [node.kind=span])).
+antecedent := (?<a> [])
+  where relation(knp.coreference, _ -["="]-> $a.whole).
+
+---
+
+(source_file
+  (pattern_definition
+    (identifier)
+    (named_group
+      (identifier)
+      (node_pattern
+        (attribute
+          (attribute_key)
+          (attribute_operator)
+          (value))))
+    (where_clause
+      (document_relation_constraint
+        (span_layer_name
+          (identifier))
+        (span_operand
+          (capture_reference
+            (identifier))
+          (identifier))
+        (metadata_string)
+        (capture_reference
+          (identifier))
+        (graph_node_binding
+          (identifier)
+          (node_pattern
+            (attribute
+              (attribute_key)
+              (attribute_operator)
+              (value)))))))
+  (pattern_definition
+    (identifier)
+    (named_group
+      (identifier)
+      (node_pattern))
+    (where_clause
+      (document_relation_constraint
+        (span_layer_name
+          (identifier)
+          (identifier))
+        (anonymous_dependency_node)
+        (metadata_string)
+        (span_operand
+          (capture_reference
+            (identifier))
+          (identifier))))))

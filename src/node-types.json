@@ -719,6 +719,86 @@
     "fields": {}
   },
   {
+    "type": "document_relation_constraint",
+    "named": true,
+    "fields": {
+      "edge": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "capture_reference",
+            "named": true
+          }
+        ]
+      },
+      "label": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "any_relation",
+            "named": true
+          },
+          {
+            "type": "metadata_string",
+            "named": true
+          }
+        ]
+      },
+      "layer": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "metadata_string",
+            "named": true
+          },
+          {
+            "type": "span_layer_name",
+            "named": true
+          }
+        ]
+      },
+      "source": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "anonymous_dependency_node",
+            "named": true
+          },
+          {
+            "type": "graph_node_binding",
+            "named": true
+          },
+          {
+            "type": "span_operand",
+            "named": true
+          }
+        ]
+      },
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "anonymous_dependency_node",
+            "named": true
+          },
+          {
+            "type": "graph_node_binding",
+            "named": true
+          },
+          {
+            "type": "span_operand",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "followed_by",
     "named": true,
     "fields": {
@@ -3632,6 +3712,10 @@
             "named": true
           },
           {
+            "type": "document_relation_constraint",
+            "named": true
+          },
+          {
             "type": "order_constraint",
             "named": true
           },
@@ -4023,6 +4107,10 @@
   {
     "type": "regex",
     "named": true
+  },
+  {
+    "type": "relation",
+    "named": false
   },
   {
     "type": "relation_kind",

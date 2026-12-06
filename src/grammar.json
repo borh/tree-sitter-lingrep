@@ -4556,6 +4556,10 @@
                   {
                     "type": "SYMBOL",
                     "name": "span_constraint"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "document_relation_constraint"
                   }
                 ]
               }
@@ -4590,6 +4594,10 @@
                         {
                           "type": "SYMBOL",
                           "name": "span_constraint"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "document_relation_constraint"
                         }
                       ]
                     }
@@ -4740,6 +4748,127 @@
         {
           "type": "STRING",
           "value": ")"
+        }
+      ]
+    },
+    "document_relation_constraint": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "relation"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "FIELD",
+          "name": "layer",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "span_layer_name"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "metadata_string"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ","
+        },
+        {
+          "type": "FIELD",
+          "name": "source",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_document_relation_endpoint"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "-["
+        },
+        {
+          "type": "FIELD",
+          "name": "label",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "metadata_string"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "any_relation"
+              }
+            ]
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "as"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "edge",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "capture_reference"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": "]->"
+        },
+        {
+          "type": "FIELD",
+          "name": "target",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_document_relation_endpoint"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "_document_relation_endpoint": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "span_operand"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "graph_node_binding"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "anonymous_dependency_node"
         }
       ]
     },
