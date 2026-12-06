@@ -77,3 +77,41 @@ noun := (?<w> []) where alternate($w, [lemma="北" & juman.posid=6]).
               (identifier)
               (identifier))
             (metadata_number)))))))
+
+==================
+Shared entity membership
+==================
+
+peer := (?<a> []) where same_entity($a.head, (?<peer> [])).
+related := (?<a> []) where same_entity($a.head, _, membership=nonidentical).
+
+---
+
+(source_file
+  (pattern_definition
+    (identifier)
+    (named_group
+      (identifier)
+      (node_pattern))
+    (where_clause
+      (same_entity_constraint
+        (span_operand
+          (capture_reference
+            (identifier))
+          (identifier))
+        (graph_node_binding
+          (identifier)
+          (node_pattern)))))
+  (pattern_definition
+    (identifier)
+    (named_group
+      (identifier)
+      (node_pattern))
+    (where_clause
+      (same_entity_constraint
+        (span_operand
+          (capture_reference
+            (identifier))
+          (identifier))
+        (anonymous_dependency_node)
+        (entity_membership_kind)))))

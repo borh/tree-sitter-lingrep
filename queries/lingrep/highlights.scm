@@ -221,6 +221,8 @@
 (document_relation_constraint layer: (span_layer_name) @property)
 (span_constraint ["->" "-[" "]->"] @operator)
 (alternate_reading_constraint "alternate" @keyword)
+(entity_membership_kind) @constant.builtin
+
 (annotation_test key: (span_layer_name) @property)
 (annotation_test "=" @operator)
 (annotation_test value: (identifier) @constant)

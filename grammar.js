@@ -693,7 +693,7 @@ export default grammar({
 
     where_clause: $ => seq(
       'where',
-      commaSep1(field('constraint', choice($.relation_constraint, $.order_constraint, $.attribute_comparison, $.span_constraint, $.document_relation_constraint, $.alternate_reading_constraint)))
+      commaSep1(field('constraint', choice($.relation_constraint, $.order_constraint, $.attribute_comparison, $.span_constraint, $.document_relation_constraint, $.alternate_reading_constraint, $.same_entity_constraint)))
     ),
 
     attribute_comparison: $ => seq(
@@ -739,6 +739,14 @@ export default grammar({
       optional(seq('@', field('label', choice($.identifier, $.metadata_string)))),
       optional($.annotation_selector)
     ),
+
+    same_entity_constraint: $ => seq(
+      'same_entity', '(', field('anchor', $.span_operand), ',',
+      field('peer', choice($.graph_node_binding, $.anonymous_dependency_node)),
+      optional(seq(',', 'membership', '=', field('membership', $.entity_membership_kind))), ')'
+    ),
+
+    entity_membership_kind: _ => choice('identity', 'nonidentical'),
 
     alternate_reading_constraint: $ => seq(
       'alternate', '(', field('capture', $.capture_reference), ',', $.annotation_selector, ')'

@@ -885,6 +885,11 @@
     }
   },
   {
+    "type": "entity_membership_kind",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "followed_by",
     "named": true,
     "fields": {
@@ -3140,6 +3145,46 @@
     }
   },
   {
+    "type": "same_entity_constraint",
+    "named": true,
+    "fields": {
+      "anchor": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "span_operand",
+            "named": true
+          }
+        ]
+      },
+      "membership": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "entity_membership_kind",
+            "named": true
+          }
+        ]
+      },
+      "peer": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "anonymous_dependency_node",
+            "named": true
+          },
+          {
+            "type": "graph_node_binding",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "schema_block",
     "named": true,
     "fields": {},
@@ -3834,6 +3879,10 @@
             "named": true
           },
           {
+            "type": "same_entity_constraint",
+            "named": true
+          },
+          {
             "type": "span_constraint",
             "named": true
           }
@@ -4107,6 +4156,10 @@
     "named": true
   },
   {
+    "type": "identity",
+    "named": false
+  },
+  {
     "type": "in",
     "named": false
   },
@@ -4159,6 +4212,10 @@
     "named": false
   },
   {
+    "type": "membership",
+    "named": false
+  },
+  {
     "type": "metadata_none",
     "named": true
   },
@@ -4180,6 +4237,10 @@
   },
   {
     "type": "nodes",
+    "named": false
+  },
+  {
+    "type": "nonidentical",
     "named": false
   },
   {
@@ -4248,6 +4309,10 @@
   },
   {
     "type": "same_as",
+    "named": false
+  },
+  {
+    "type": "same_entity",
     "named": false
   },
   {

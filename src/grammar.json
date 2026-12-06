@@ -4564,6 +4564,10 @@
                   {
                     "type": "SYMBOL",
                     "name": "alternate_reading_constraint"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "same_entity_constraint"
                   }
                 ]
               }
@@ -4606,6 +4610,10 @@
                         {
                           "type": "SYMBOL",
                           "name": "alternate_reading_constraint"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "same_entity_constraint"
                         }
                       ]
                     }
@@ -5032,6 +5040,98 @@
               "type": "BLANK"
             }
           ]
+        }
+      ]
+    },
+    "same_entity_constraint": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "same_entity"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "FIELD",
+          "name": "anchor",
+          "content": {
+            "type": "SYMBOL",
+            "name": "span_operand"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ","
+        },
+        {
+          "type": "FIELD",
+          "name": "peer",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "graph_node_binding"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "anonymous_dependency_node"
+              }
+            ]
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": ","
+                },
+                {
+                  "type": "STRING",
+                  "value": "membership"
+                },
+                {
+                  "type": "STRING",
+                  "value": "="
+                },
+                {
+                  "type": "FIELD",
+                  "name": "membership",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "entity_membership_kind"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "entity_membership_kind": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "identity"
+        },
+        {
+          "type": "STRING",
+          "value": "nonidentical"
         }
       ]
     },
