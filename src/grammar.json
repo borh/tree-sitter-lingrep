@@ -5738,60 +5738,78 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "path",
+              "name": "label",
               "content": {
-                "type": "STRING",
-                "value": "+"
+                "type": "SYMBOL",
+                "name": "regular_path"
               }
             },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "FIELD",
-          "name": "label",
-          "content": {
-            "type": "SYMBOL",
-            "name": "label_set"
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
             {
               "type": "SEQ",
               "members": [
                 {
-                  "type": "FIELD",
-                  "name": "boundary",
-                  "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "path",
+                      "content": {
                         "type": "STRING",
-                        "value": "first"
-                      },
-                      {
-                        "type": "STRING",
-                        "value": "last"
+                        "value": "+"
                       }
-                    ]
-                  }
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
                 },
                 {
                   "type": "FIELD",
-                  "name": "boundary_label",
+                  "name": "label",
                   "content": {
                     "type": "SYMBOL",
                     "name": "label_set"
                   }
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "FIELD",
+                          "name": "boundary",
+                          "content": {
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": "first"
+                              },
+                              {
+                                "type": "STRING",
+                                "value": "last"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "FIELD",
+                          "name": "boundary_label",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "label_set"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
                 }
               ]
-            },
-            {
-              "type": "BLANK"
             }
           ]
         },
@@ -5874,6 +5892,220 @@
           ]
         }
       ]
+    },
+    "regular_path": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "path("
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "path_choice"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "path_choice": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "alternative",
+          "content": {
+            "type": "SYMBOL",
+            "name": "path_sequence"
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "|"
+              },
+              {
+                "type": "FIELD",
+                "name": "alternative",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "path_sequence"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "path_sequence": {
+      "type": "REPEAT1",
+      "content": {
+        "type": "FIELD",
+        "name": "item",
+        "content": {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_path_atom"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "path_repeat"
+            }
+          ]
+        }
+      }
+    },
+    "path_repeat": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_path_atom"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "operator",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "*"
+              },
+              {
+                "type": "STRING",
+                "value": "+"
+              },
+              {
+                "type": "STRING",
+                "value": "?"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "_path_atom": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "path_step"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "path_group"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "node_pattern"
+        }
+      ]
+    },
+    "path_group": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "path_choice"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "path_step": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "inverse",
+              "content": {
+                "type": "STRING",
+                "value": "^"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "label",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_path_label"
+                },
+                "named": true,
+                "value": "relation_label"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "set_reference"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "path_wildcard"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "_path_label": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "[a-z][a-z0-9_]*(?::\\*|(?::[\\p{Ll}\\p{Lo}\\p{Lm}\\p{M}0-9_]+)+)"
+        },
+        {
+          "type": "PATTERN",
+          "value": "family\\([a-z][a-z0-9_]*\\)"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_relation_base"
+        }
+      ]
+    },
+    "path_wildcard": {
+      "type": "PATTERN",
+      "value": "[.]"
     },
     "_relation_endpoint": {
       "type": "CHOICE",

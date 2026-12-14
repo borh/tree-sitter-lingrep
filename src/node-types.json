@@ -2357,6 +2357,142 @@
     }
   },
   {
+    "type": "path_choice",
+    "named": true,
+    "fields": {
+      "alternative": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "path_sequence",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "path_group",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "path_choice",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "path_repeat",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "node_pattern",
+            "named": true
+          },
+          {
+            "type": "path_group",
+            "named": true
+          },
+          {
+            "type": "path_step",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "*",
+            "named": false
+          },
+          {
+            "type": "+",
+            "named": false
+          },
+          {
+            "type": "?",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "path_sequence",
+    "named": true,
+    "fields": {
+      "item": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "node_pattern",
+            "named": true
+          },
+          {
+            "type": "path_group",
+            "named": true
+          },
+          {
+            "type": "path_repeat",
+            "named": true
+          },
+          {
+            "type": "path_step",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "path_step",
+    "named": true,
+    "fields": {
+      "inverse": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "^",
+            "named": false
+          }
+        ]
+      },
+      "label": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "path_wildcard",
+            "named": true
+          },
+          {
+            "type": "relation_label",
+            "named": true
+          },
+          {
+            "type": "set_reference",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "pattern_definition",
     "named": true,
     "fields": {
@@ -3087,6 +3223,22 @@
     "fields": {}
   },
   {
+    "type": "regular_path",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "path_choice",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "relation_constraint",
     "named": true,
     "fields": {
@@ -3212,6 +3364,10 @@
         "types": [
           {
             "type": "label_set",
+            "named": true
+          },
+          {
+            "type": "regular_path",
             "named": true
           }
         ]
@@ -3392,6 +3548,11 @@
   },
   {
     "type": "sentence_end",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "sentence_start",
     "named": true,
     "fields": {}
   },
@@ -4177,6 +4338,10 @@
     "named": false
   },
   {
+    "type": "^",
+    "named": false
+  },
+  {
     "type": "admit",
     "named": false
   },
@@ -4418,6 +4583,14 @@
     "named": false
   },
   {
+    "type": "path(",
+    "named": false
+  },
+  {
+    "type": "path_wildcard",
+    "named": true
+  },
+  {
     "type": "pattern",
     "named": false
   },
@@ -4472,10 +4645,6 @@
   {
     "type": "segments",
     "named": false
-  },
-  {
-    "type": "sentence_start",
-    "named": true
   },
   {
     "type": "set",

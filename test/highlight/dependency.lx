@@ -31,3 +31,9 @@ pair := a:[] b:[] where next_word($a, $b).
 negative := !preceded_by([]) a:[] !followed_by([]).
 #           ^ keyword
 #                                 ^ keyword
+route := v:[] where $v -[path(^nsubj xcomp* .)]-> d:[].
+#                        ^ function.builtin
+#                             ^ operator
+#                              ^ string.special
+#                                         ^ operator
+#                                           ^ constant.builtin

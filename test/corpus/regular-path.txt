@@ -1,0 +1,117 @@
+================================================================================
+Regular paths group alternatives and repeat steps independently of label families
+================================================================================
+embedded := v:[] where $v -[path(xcomp* (conj | ^nsubj)+ [upos=VERB] obj)]-> o:[].
+mixed := a:[] where $a -[enhanced path(^@ARGS family(obj)? . obl:před:ins | obl:*)]-> b:[].
+legacy := a:[] where $a -[path|obj*]-> b:[], $a -[+ path]-> $b.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (pattern_definition
+    name: (identifier)
+    pattern: (named_group
+      name: (identifier)
+      pattern: (node_pattern))
+    where: (where_clause
+      constraint: (relation_constraint
+        head: (capture_reference
+          name: (identifier))
+        label: (regular_path
+          body: (path_choice
+            alternative: (path_sequence
+              item: (path_repeat
+                body: (path_step
+                  label: (relation_label)))
+              item: (path_repeat
+                body: (path_group
+                  body: (path_choice
+                    alternative: (path_sequence
+                      item: (path_step
+                        label: (relation_label)))
+                    alternative: (path_sequence
+                      item: (path_step
+                        label: (relation_label))))))
+              item: (node_pattern
+                (attribute
+                  attribute: (attribute_key)
+                  operator: (attribute_operator)
+                  value: (value)))
+              item: (path_step
+                label: (relation_label)))))
+        dependent: (graph_node_binding
+          name: (identifier)
+          predicate: (node_pattern)))))
+  (pattern_definition
+    name: (identifier)
+    pattern: (named_group
+      name: (identifier)
+      pattern: (node_pattern))
+    where: (where_clause
+      constraint: (relation_constraint
+        head: (capture_reference
+          name: (identifier))
+        kind: (relation_kind)
+        label: (regular_path
+          body: (path_choice
+            alternative: (path_sequence
+              item: (path_step
+                label: (set_reference
+                  name: (identifier)))
+              item: (path_repeat
+                body: (path_step
+                  label: (relation_label)))
+              item: (path_step
+                label: (path_wildcard))
+              item: (path_step
+                label: (relation_label)))
+            alternative: (path_sequence
+              item: (path_step
+                label: (relation_label)))))
+        dependent: (graph_node_binding
+          name: (identifier)
+          predicate: (node_pattern)))))
+  (pattern_definition
+    name: (identifier)
+    pattern: (named_group
+      name: (identifier)
+      pattern: (node_pattern))
+    where: (where_clause
+      constraint: (relation_constraint
+        head: (capture_reference
+          name: (identifier))
+        label: (label_set
+          term: (relation_label)
+          term: (relation_label))
+        dependent: (graph_node_binding
+          name: (identifier)
+          predicate: (node_pattern)))
+      constraint: (relation_constraint
+        head: (capture_reference
+          name: (identifier))
+        label: (label_set
+          term: (relation_label))
+        dependent: (capture_reference
+          name: (identifier))))))
+
+================================================================================
+A legacy traversal prefix cannot modify a regular path
+:error
+:language(lingrep)
+================================================================================
+p := v:[] where $v -[+ path(obj)]-> o:[].
+
+--------------------------------------------------------------------------------
+
+(source_file)
+
+================================================================================
+A path choice requires a step on both sides
+:error
+:language(lingrep)
+================================================================================
+p := v:[] where $v -[path(obj |)]-> o:[].
+
+--------------------------------------------------------------------------------
+
+(source_file)

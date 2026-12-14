@@ -798,15 +798,52 @@ export default grammar({
       field('head', $._relation_endpoint),
       '-[',
       optional(field('kind', $.relation_kind)),
-      optional(field('path', '+')),
-      field('label', $.label_set),
-      optional(seq(field('boundary', choice('first', 'last')), field('boundary_label', $.label_set))),
+      choice(
+        field('label', $.regular_path),
+        seq(
+          optional(field('path', '+')),
+          field('label', $.label_set),
+          optional(seq(field('boundary', choice('first', 'last')), field('boundary_label', $.label_set)))
+        )
+      ),
       optional(seq('as', field('edge', $.capture_reference))),
       ']->',
       field('dependent', $._relation_endpoint),
       optional(field('count', $.dependent_count)),
       optional(seq('as', field('count_binding', $.capture_reference)))
     ),
+
+    regular_path: $ => seq('path(', field('body', $.path_choice), ')'),
+
+    path_choice: $ => seq(
+      field('alternative', $.path_sequence),
+      repeat(seq('|', field('alternative', $.path_sequence)))
+    ),
+
+    path_sequence: $ => repeat1(field('item', choice($._path_atom, $.path_repeat))),
+
+    path_repeat: $ => seq(
+      field('body', $._path_atom),
+      field('operator', choice('*', '+', '?'))
+    ),
+
+    _path_atom: $ => choice($.path_step, $.path_group, $.node_pattern),
+
+    path_group: $ => seq('(', field('body', $.path_choice), ')'),
+
+    path_step: $ => seq(
+      optional(field('inverse', '^')),
+      field('label', choice(alias($._path_label, $.relation_label), $.set_reference, $.path_wildcard))
+    ),
+
+    // In path(obj*), the star repeats a step. Use family(obj) for the base and its subtypes.
+    _path_label: $ => choice(
+      new RegExp(SUBTYPED_RELATION),
+      new RegExp(RELATION_FAMILY),
+      $._relation_base
+    ),
+
+    path_wildcard: _ => /[.]/,
 
     _relation_endpoint: $ => choice(
       $.capture_reference,

@@ -208,6 +208,10 @@
 
 (where_clause "where" @keyword)
 (relation_kind) @keyword
+(regular_path "path(" @function.builtin)
+(path_step inverse: _ @operator)
+(path_repeat operator: _ @operator)
+(path_wildcard) @constant.builtin
 (basic_head_endpoint "basic_head" @function.builtin)
 ["-[" "]->"] @operator
 (relation_constraint path: _ @operator)

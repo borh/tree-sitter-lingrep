@@ -8,6 +8,8 @@ import { join } from 'node:path';
 
 const tokenFields = new Set([
   'focused_dependency.incoming',
+  'path_repeat.operator',
+  'path_step.inverse',
   'relation_constraint.boundary',
   'relation_constraint.path',
   'schema_entry.required',
