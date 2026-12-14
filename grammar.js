@@ -13,6 +13,7 @@ const BLOCK_KEYWORDS = [
 ];
 
 const RELATION_BASE = String.raw`[a-z][a-z0-9_]*`;
+const RELATION_FAMILY = String.raw`family\(${RELATION_BASE}\)`;
 const SUBTYPED_RELATION = String.raw`${RELATION_BASE}(?::\*|(?::[\p{Ll}\p{Lo}\p{Lm}\p{M}0-9_]+)+)`;
 
 export default grammar({
@@ -388,8 +389,12 @@ export default grammar({
       'set',
       field('name', $.identifier),
       ':=',
-      field('members', $.value_set),
+      field('members', alias($._declared_value_set, $.value_set)),
       '.'
+    ),
+
+    _declared_value_set: $ => seq(
+      '{', commaSep1(choice($.value, alias(new RegExp(RELATION_FAMILY), $.value))), '}'
     ),
 
     // Spelled like `pattern_reference` but a distinct node: the operand of
@@ -867,11 +872,12 @@ export default grammar({
 
     relation_label: $ => choice(
       new RegExp(SUBTYPED_RELATION),
+      new RegExp(RELATION_FAMILY),
       seq($._relation_base, optional(token.immediate('*')))
     ),
 
     deep_relation_label: $ => choice(
-      new RegExp(`(?:${RELATION_BASE}|${SUBTYPED_RELATION}|\\*)@!?[a-z][a-z0-9_]*`),
+      new RegExp(`(?:${RELATION_BASE}|${SUBTYPED_RELATION}|${RELATION_FAMILY}|\\*)@!?[a-z][a-z0-9_]*`),
       seq($._relation_base, token.immediate(/\*@!?[a-z][a-z0-9_]*/))
     ),
 
@@ -949,7 +955,7 @@ function definitionBody($) {
     ':=',
     choice(
       seq(field('pattern', $._pattern), optional(field('where', $.where_clause))),
-      seq(field('pattern', $.node_pattern), field('where', $.focused_dependency))
+      seq(field('pattern', choice($.node_pattern, $.named_group)), field('where', $.focused_dependency))
     ),
     optional(field('measure', $.measure_clause)),
     '.',

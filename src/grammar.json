@@ -2293,8 +2293,17 @@
                       "type": "FIELD",
                       "name": "pattern",
                       "content": {
-                        "type": "SYMBOL",
-                        "name": "node_pattern"
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "node_pattern"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "named_group"
+                          }
+                        ]
                       }
                     },
                     {
@@ -2385,8 +2394,17 @@
                       "type": "FIELD",
                       "name": "pattern",
                       "content": {
-                        "type": "SYMBOL",
-                        "name": "node_pattern"
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "node_pattern"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "named_group"
+                          }
+                        ]
                       }
                     },
                     {
@@ -2559,13 +2577,84 @@
           "type": "FIELD",
           "name": "members",
           "content": {
-            "type": "SYMBOL",
-            "name": "value_set"
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_declared_value_set"
+            },
+            "named": true,
+            "value": "value_set"
           }
         },
         {
           "type": "STRING",
           "value": "."
+        }
+      ]
+    },
+    "_declared_value_set": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "value"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "PATTERN",
+                    "value": "family\\([a-z][a-z0-9_]*\\)"
+                  },
+                  "named": true,
+                  "value": "value"
+                }
+              ]
+            },
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": ","
+                  },
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "value"
+                      },
+                      {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "PATTERN",
+                          "value": "family\\([a-z][a-z0-9_]*\\)"
+                        },
+                        "named": true,
+                        "value": "value"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": "}"
         }
       ]
     },
@@ -5863,6 +5952,10 @@
           "value": "[a-z][a-z0-9_]*(?::\\*|(?::[\\p{Ll}\\p{Lo}\\p{Lm}\\p{M}0-9_]+)+)"
         },
         {
+          "type": "PATTERN",
+          "value": "family\\([a-z][a-z0-9_]*\\)"
+        },
+        {
           "type": "SEQ",
           "members": [
             {
@@ -5893,7 +5986,7 @@
       "members": [
         {
           "type": "PATTERN",
-          "value": "(?:[a-z][a-z0-9_]*|[a-z][a-z0-9_]*(?::\\*|(?::[\\p{Ll}\\p{Lo}\\p{Lm}\\p{M}0-9_]+)+)|\\*)@!?[a-z][a-z0-9_]*"
+          "value": "(?:[a-z][a-z0-9_]*|[a-z][a-z0-9_]*(?::\\*|(?::[\\p{Ll}\\p{Lo}\\p{Lm}\\p{M}0-9_]+)+)|family\\([a-z][a-z0-9_]*\\)|\\*)@!?[a-z][a-z0-9_]*"
         },
         {
           "type": "SEQ",
