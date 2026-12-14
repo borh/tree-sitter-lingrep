@@ -32,7 +32,7 @@
         }:
         let
           # The WASI SDK downloaded by tree-sitter needs libtinfo on Linux.
-          wasmEnvironment = pkgs.lib.optionalString pkgs.stdenv.isLinux ''
+          wasmEnvironment = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
             export LD_LIBRARY_PATH="${
               pkgs.lib.makeLibraryPath [ pkgs.ncurses ]
             }''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
