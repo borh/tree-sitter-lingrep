@@ -12,7 +12,8 @@ const BLOCK_KEYWORDS = [
   'policy', 'set', 'test', 'group', 'lexicon', 'pattern', 'fragment',
 ];
 
-const RELATION_LABEL = String.raw`[a-z][a-z0-9_]*(?:\*|:\*|(?::[\p{Ll}\p{Lo}\p{Lm}\p{M}0-9_]+)+)?`;
+const RELATION_BASE = String.raw`[a-z][a-z0-9_]*`;
+const SUBTYPED_RELATION = String.raw`${RELATION_BASE}(?::\*|(?::[\p{Ll}\p{Lo}\p{Lm}\p{M}0-9_]+)+)`;
 
 export default grammar({
   name: 'lingrep',
@@ -862,9 +863,17 @@ export default grammar({
 
     // obl* includes the base, obl:* only its subtypes. Enhanced labels
     // can contain several Unicode segments, as in obl:před:ins.
-    relation_label: $ => new RegExp(RELATION_LABEL),
+    _relation_base: _ => new RegExp(RELATION_BASE),
 
-    deep_relation_label: $ => new RegExp(`(?:${RELATION_LABEL}|\\*)@!?[a-z][a-z0-9_]*`),
+    relation_label: $ => choice(
+      new RegExp(SUBTYPED_RELATION),
+      seq($._relation_base, optional(token.immediate('*')))
+    ),
+
+    deep_relation_label: $ => choice(
+      new RegExp(`(?:${RELATION_BASE}|${SUBTYPED_RELATION}|\\*)@!?[a-z][a-z0-9_]*`),
+      seq($._relation_base, token.immediate(/\*@!?[a-z][a-z0-9_]*/))
+    ),
 
     identifier: $ => /[a-zA-Z_\u4E00-\u9FFF\u3040-\u309F\u30A0-\u30FF][\w\u4E00-\u9FFF\u3040-\u309F\u30A0-\u30FF]*/,
     

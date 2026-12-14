@@ -5851,13 +5851,67 @@
         }
       ]
     },
-    "relation_label": {
+    "_relation_base": {
       "type": "PATTERN",
-      "value": "[a-z][a-z0-9_]*(?:\\*|:\\*|(?::[\\p{Ll}\\p{Lo}\\p{Lm}\\p{M}0-9_]+)+)?"
+      "value": "[a-z][a-z0-9_]*"
+    },
+    "relation_label": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "[a-z][a-z0-9_]*(?::\\*|(?::[\\p{Ll}\\p{Lo}\\p{Lm}\\p{M}0-9_]+)+)"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_relation_base"
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "IMMEDIATE_TOKEN",
+                  "content": {
+                    "type": "STRING",
+                    "value": "*"
+                  }
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "deep_relation_label": {
-      "type": "PATTERN",
-      "value": "(?:[a-z][a-z0-9_]*(?:\\*|:\\*|(?::[\\p{Ll}\\p{Lo}\\p{Lm}\\p{M}0-9_]+)+)?|\\*)@!?[a-z][a-z0-9_]*"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "(?:[a-z][a-z0-9_]*|[a-z][a-z0-9_]*(?::\\*|(?::[\\p{Ll}\\p{Lo}\\p{Lm}\\p{M}0-9_]+)+)|\\*)@!?[a-z][a-z0-9_]*"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_relation_base"
+            },
+            {
+              "type": "IMMEDIATE_TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "\\*@!?[a-z][a-z0-9_]*"
+              }
+            }
+          ]
+        }
+      ]
     },
     "identifier": {
       "type": "PATTERN",

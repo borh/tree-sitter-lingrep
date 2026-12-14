@@ -762,6 +762,11 @@
     }
   },
   {
+    "type": "deep_relation_label",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "defaults_block",
     "named": true,
     "fields": {},
@@ -3218,6 +3223,11 @@
     }
   },
   {
+    "type": "relation_label",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "relation_negation",
     "named": true,
     "fields": {}
@@ -4216,10 +4226,6 @@
     "named": false
   },
   {
-    "type": "deep_relation_label",
-    "named": true
-  },
-  {
     "type": "defaults",
     "named": false
   },
@@ -4405,10 +4411,6 @@
   },
   {
     "type": "relation_kind",
-    "named": true
-  },
-  {
-    "type": "relation_label",
     "named": true
   },
   {

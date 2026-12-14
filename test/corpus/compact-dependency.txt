@@ -72,3 +72,46 @@ load := (?<v> []) where count($v -[obj]-> []{1,}) as $n.
         (dependent_count)
         (capture_reference
           (identifier))))))
+
+================================================================================
+Enhanced wildcard touches the layer keyword
+================================================================================
+p := (?<v> []) where $v -[enhanced* as $r]-> (?<a> []), $v -[enhanced*@pass]-> $a.
+q := [] -[enhancedfoo*|obj*@pass]-> _.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (pattern_definition
+    (identifier)
+    (named_group
+      (identifier)
+      (node_pattern))
+    (where_clause
+      (relation_constraint
+        (capture_reference
+          (identifier))
+        (relation_kind)
+        (label_set
+          (any_relation))
+        (capture_reference
+          (identifier))
+        (graph_node_binding
+          (identifier)
+          (node_pattern)))
+      (relation_constraint
+        (capture_reference
+          (identifier))
+        (relation_kind)
+        (label_set
+          (deep_relation_label))
+        (capture_reference
+          (identifier)))))
+  (pattern_definition
+    (identifier)
+    (node_pattern)
+    (focused_dependency
+      (label_set
+        (relation_label)
+        (deep_relation_label))
+      (anonymous_dependency_node))))
