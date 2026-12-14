@@ -2255,26 +2255,57 @@
               "value": ":="
             },
             {
-              "type": "FIELD",
-              "name": "pattern",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_pattern"
-              }
-            },
-            {
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "FIELD",
-                  "name": "where",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "where_clause"
-                  }
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "pattern",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_pattern"
+                      }
+                    },
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "FIELD",
+                          "name": "where",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "where_clause"
+                          }
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "type": "BLANK"
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "pattern",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "node_pattern"
+                      }
+                    },
+                    {
+                      "type": "FIELD",
+                      "name": "where",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "focused_dependency"
+                      }
+                    }
+                  ]
                 }
               ]
             },
@@ -2316,26 +2347,57 @@
               "value": ":="
             },
             {
-              "type": "FIELD",
-              "name": "pattern",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_pattern"
-              }
-            },
-            {
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "FIELD",
-                  "name": "where",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "where_clause"
-                  }
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "pattern",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_pattern"
+                      }
+                    },
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "FIELD",
+                          "name": "where",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "where_clause"
+                          }
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "type": "BLANK"
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "pattern",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "node_pattern"
+                      }
+                    },
+                    {
+                      "type": "FIELD",
+                      "name": "where",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "focused_dependency"
+                      }
+                    }
+                  ]
                 }
               ]
             },
@@ -4547,6 +4609,10 @@
                   },
                   {
                     "type": "SYMBOL",
+                    "name": "dependent_count_constraint"
+                  },
+                  {
+                    "type": "SYMBOL",
                     "name": "order_constraint"
                   },
                   {
@@ -4590,6 +4656,10 @@
                         {
                           "type": "SYMBOL",
                           "name": "relation_constraint"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "dependent_count_constraint"
                         },
                         {
                           "type": "SYMBOL",
@@ -4693,6 +4763,160 @@
           "content": {
             "type": "SYMBOL",
             "name": "attribute_key"
+          }
+        }
+      ]
+    },
+    "dependent_count_constraint": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "count"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "FIELD",
+          "name": "head",
+          "content": {
+            "type": "SYMBOL",
+            "name": "capture_reference"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "-["
+        },
+        {
+          "type": "FIELD",
+          "name": "label",
+          "content": {
+            "type": "SYMBOL",
+            "name": "label_set"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "]->"
+        },
+        {
+          "type": "FIELD",
+          "name": "dependent",
+          "content": {
+            "type": "SYMBOL",
+            "name": "node_pattern"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "count",
+              "content": {
+                "type": "SYMBOL",
+                "name": "dependent_count"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        },
+        {
+          "type": "STRING",
+          "value": "as"
+        },
+        {
+          "type": "FIELD",
+          "name": "count_binding",
+          "content": {
+            "type": "SYMBOL",
+            "name": "capture_reference"
+          }
+        }
+      ]
+    },
+    "focused_dependency": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "-["
+                },
+                {
+                  "type": "FIELD",
+                  "name": "label",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "label_set"
+                  }
+                },
+                {
+                  "type": "STRING",
+                  "value": "]->"
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "incoming",
+                  "content": {
+                    "type": "STRING",
+                    "value": "<-["
+                  }
+                },
+                {
+                  "type": "FIELD",
+                  "name": "label",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "label_set"
+                  }
+                },
+                {
+                  "type": "STRING",
+                  "value": "]-"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "peer",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "node_pattern"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "anonymous_dependency_node"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "graph_node_binding"
+              }
+            ]
           }
         }
       ]
@@ -5629,11 +5853,11 @@
     },
     "relation_label": {
       "type": "PATTERN",
-      "value": "[a-z][a-z0-9_]*(?::(?:[a-z0-9_]+|\\*))?"
+      "value": "[a-z][a-z0-9_]*(?:\\*|:\\*|(?::[\\p{Ll}\\p{Lo}\\p{Lm}\\p{M}0-9_]+)+)?"
     },
     "deep_relation_label": {
       "type": "PATTERN",
-      "value": "(?:[a-z][a-z0-9_]*(?::(?:[a-z0-9_]+|\\*))?|\\*)@!?[a-z][a-z0-9_]*"
+      "value": "(?:[a-z][a-z0-9_]*(?:\\*|:\\*|(?::[\\p{Ll}\\p{Lo}\\p{Lm}\\p{M}0-9_]+)+)?|\\*)@!?[a-z][a-z0-9_]*"
     },
     "identifier": {
       "type": "PATTERN",

@@ -1,0 +1,74 @@
+================================================================================
+Direct dependency focus, exact multi-part labels and counts
+================================================================================
+objects := [upos=VERB] -[obj*]-> _.
+governor := [] <-[obj]- [upos=VERB].
+named := [] -[obj]-> (?<o> []).
+qualified := (?<v> []) where $v -[enhanced obl:před:ins|obl:in:gen]-> (?<o> []).
+load := (?<v> []) where count($v -[obj]-> []{1,}) as $n.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (pattern_definition
+    (identifier)
+    (node_pattern
+      (attribute
+        (attribute_key)
+        (attribute_operator)
+        (value)))
+    (focused_dependency
+      (label_set
+        (relation_label))
+      (anonymous_dependency_node)))
+  (pattern_definition
+    (identifier)
+    (node_pattern)
+    (focused_dependency
+      (label_set
+        (relation_label))
+      (node_pattern
+        (attribute
+          (attribute_key)
+          (attribute_operator)
+          (value)))))
+  (pattern_definition
+    (identifier)
+    (node_pattern)
+    (focused_dependency
+      (label_set
+        (relation_label))
+      (graph_node_binding
+        (identifier)
+        (node_pattern))))
+  (pattern_definition
+    (identifier)
+    (named_group
+      (identifier)
+      (node_pattern))
+    (where_clause
+      (relation_constraint
+        (capture_reference
+          (identifier))
+        (relation_kind)
+        (label_set
+          (relation_label)
+          (relation_label))
+        (graph_node_binding
+          (identifier)
+          (node_pattern)))))
+  (pattern_definition
+    (identifier)
+    (named_group
+      (identifier)
+      (node_pattern))
+    (where_clause
+      (dependent_count_constraint
+        (capture_reference
+          (identifier))
+        (label_set
+          (relation_label))
+        (node_pattern)
+        (dependent_count)
+        (capture_reference
+          (identifier))))))

@@ -12,7 +12,7 @@ const BLOCK_KEYWORDS = [
   'policy', 'set', 'test', 'group', 'lexicon', 'pattern', 'fragment',
 ];
 
-const RELATION_LABEL = String.raw`[a-z][a-z0-9_]*(?::(?:[a-z0-9_]+|\*))?`;
+const RELATION_LABEL = String.raw`[a-z][a-z0-9_]*(?:\*|:\*|(?::[\p{Ll}\p{Lo}\p{Lm}\p{M}0-9_]+)+)?`;
 
 export default grammar({
   name: 'lingrep',
@@ -693,7 +693,7 @@ export default grammar({
 
     where_clause: $ => seq(
       'where',
-      commaSep1(field('constraint', choice($.relation_constraint, $.order_constraint, $.attribute_comparison, $.span_constraint, $.document_relation_constraint, $.alternate_reading_constraint, $.same_entity_constraint)))
+      commaSep1(field('constraint', choice($.relation_constraint, $.dependent_count_constraint, $.order_constraint, $.attribute_comparison, $.span_constraint, $.document_relation_constraint, $.alternate_reading_constraint, $.same_entity_constraint)))
     ),
 
     attribute_comparison: $ => seq(
@@ -706,6 +706,21 @@ export default grammar({
 
     capture_attribute: $ => seq(
       field('capture', $.capture_reference), '.', field('attribute', $.attribute_key)
+    ),
+
+    dependent_count_constraint: $ => seq(
+      'count', '(', field('head', $.capture_reference),
+      '-[', field('label', $.label_set), ']->', field('dependent', $.node_pattern),
+      optional(field('count', $.dependent_count)), ')',
+      'as', field('count_binding', $.capture_reference)
+    ),
+
+    focused_dependency: $ => seq(
+      choice(
+        seq('-[', field('label', $.label_set), ']->'),
+        seq(field('incoming', '<-['), field('label', $.label_set), ']-')
+      ),
+      field('peer', choice($.node_pattern, $.anonymous_dependency_node, $.graph_node_binding))
     ),
 
     dependent_count: _ => RANGE_QUANTIFIER,
@@ -845,16 +860,8 @@ export default grammar({
     // resolved against the accumulated catalog where `[x in @S]` resolves.
     _label_term: $ => choice($.relation_label, $.deep_relation_label, $.set_reference),
 
-    // A basic UD relation label: lowercase, with at most one `:` subtype,
-    // matching what the CoNLL-U reader publishes as `dep.rel` (DEPREL
-    // lowercased whole, subtype included \u2014 `nsubj`, `obl:tmod`).
-    //
-    // The subtype position also admits `*`, matching any subtype of the
-    // prefix. `obl:*` matches `obl:tmod` but not bare `obl`:
-    // those are different labels, and a wildcard that also matched the
-    // unsubtyped form would make `obl|obl:*` mean `obl:*`. Write
-    // `-[obl|obl:*]->` for "obl, subtyped or not". A bare `*` is the distinct
-    // `any_relation` form above rather than a relation label.
+    // obl* includes the base, obl:* only its subtypes. Enhanced labels
+    // can contain several Unicode segments, as in obl:před:ins.
     relation_label: $ => new RegExp(RELATION_LABEL),
 
     deep_relation_label: $ => new RegExp(`(?:${RELATION_LABEL}|\\*)@!?[a-z][a-z0-9_]*`),
@@ -931,8 +938,10 @@ function lookaround($, keyword) {
 function definitionBody($) {
   return [
     ':=',
-    field('pattern', $._pattern),
-    optional(field('where', $.where_clause)),
+    choice(
+      seq(field('pattern', $._pattern), optional(field('where', $.where_clause))),
+      seq(field('pattern', $.node_pattern), field('where', $.focused_dependency))
+    ),
     optional(field('measure', $.measure_clause)),
     '.',
   ];

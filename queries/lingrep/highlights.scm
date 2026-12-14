@@ -251,3 +251,8 @@
 (link_lengths "length" @property)
 (capture_depth "depth" @property)
 (relation_constraint "as" @keyword)
+
+
+(focused_dependency ["-[" "]->" "<-[" "]-"] @operator)
+(dependent_count_constraint ["count" "as"] @keyword)
+(dependent_count_constraint ["-[" "]->"] @operator)

@@ -795,6 +795,62 @@
     "fields": {}
   },
   {
+    "type": "dependent_count_constraint",
+    "named": true,
+    "fields": {
+      "count": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "dependent_count",
+            "named": true
+          }
+        ]
+      },
+      "count_binding": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "capture_reference",
+            "named": true
+          }
+        ]
+      },
+      "dependent": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "node_pattern",
+            "named": true
+          }
+        ]
+      },
+      "head": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "capture_reference",
+            "named": true
+          }
+        ]
+      },
+      "label": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "label_set",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "document_relation_constraint",
     "named": true,
     "fields": {
@@ -888,6 +944,50 @@
     "type": "entity_membership_kind",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "focused_dependency",
+    "named": true,
+    "fields": {
+      "incoming": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "<-[",
+            "named": false
+          }
+        ]
+      },
+      "label": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "label_set",
+            "named": true
+          }
+        ]
+      },
+      "peer": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "anonymous_dependency_node",
+            "named": true
+          },
+          {
+            "type": "graph_node_binding",
+            "named": true
+          },
+          {
+            "type": "node_pattern",
+            "named": true
+          }
+        ]
+      }
+    }
   },
   {
     "type": "followed_by",
@@ -2361,6 +2461,10 @@
         "multiple": false,
         "required": false,
         "types": [
+          {
+            "type": "focused_dependency",
+            "named": true
+          },
           {
             "type": "where_clause",
             "named": true
@@ -3867,6 +3971,10 @@
             "named": true
           },
           {
+            "type": "dependent_count_constraint",
+            "named": true
+          },
+          {
             "type": "document_relation_constraint",
             "named": true
           },
@@ -3991,6 +4099,10 @@
     "named": false
   },
   {
+    "type": "<-[",
+    "named": false
+  },
+  {
     "type": "=",
     "named": false
   },
@@ -4016,6 +4128,10 @@
   },
   {
     "type": "]",
+    "named": false
+  },
+  {
+    "type": "]-",
     "named": false
   },
   {
