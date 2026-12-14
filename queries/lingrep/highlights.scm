@@ -149,7 +149,7 @@
 
 (sentence_start) @punctuation.special
 (sentence_end) @punctuation.special
-["preceded_by" "not_preceded_by" "followed_by" "not_followed_by"] @keyword
+["!preceded_by" "!followed_by" "preceded_by" "not_preceded_by" "followed_by" "not_followed_by"] @keyword
 "within" @keyword
 (preceded_by scope: (identifier) @constant.builtin)
 (not_preceded_by scope: (identifier) @constant.builtin)
@@ -255,3 +255,7 @@
 
 (focused_dependency ["<-[" "]-"] @operator)
 (dependent_count_constraint ["count" "as"] @keyword)
+
+(next_word_constraint "next_word" @keyword)
+(named_group name: (identifier) @variable.parameter ":" @punctuation.special)
+(graph_node_binding name: (identifier) @variable.parameter ":" @punctuation.special)

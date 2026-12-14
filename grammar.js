@@ -619,12 +619,9 @@ export default grammar({
     },
 
 
-    named_group: $ => seq(
-      '(?<',
-      field('name', $.identifier),
-      '>',
-      field('pattern', $._pattern),
-      ')'
+    named_group: $ => choice(
+      seq('(?<', field('name', $.identifier), '>', field('pattern', $._pattern), ')'),
+      seq(field('name', $.identifier), ':', field('pattern', $.node_pattern))
     ),
 
     pattern_reference: $ => seq('@', field('name', $.identifier), optional($._argument)),
@@ -637,11 +634,11 @@ export default grammar({
 
     preceded_by: $ => lookaround($, 'preceded_by'),
 
-    not_preceded_by: $ => lookaround($, 'not_preceded_by'),
+    not_preceded_by: $ => lookaround($, choice('!preceded_by', 'not_preceded_by')),
 
     followed_by: $ => lookaround($, 'followed_by'),
 
-    not_followed_by: $ => lookaround($, 'not_followed_by'),
+    not_followed_by: $ => lookaround($, choice('!followed_by', 'not_followed_by')),
 
     // With `within=document` or `within=<division kind>`, the body may match
     // tokens of the neighbouring sentences in that unit.
@@ -699,7 +696,7 @@ export default grammar({
 
     where_clause: $ => seq(
       'where',
-      commaSep1(field('constraint', choice($.relation_constraint, $.dependent_count_constraint, $.order_constraint, $.attribute_comparison, $.span_constraint, $.document_relation_constraint, $.alternate_reading_constraint, $.same_entity_constraint)))
+      commaSep1(field('constraint', choice($.relation_constraint, $.dependent_count_constraint, $.order_constraint, $.next_word_constraint, $.attribute_comparison, $.span_constraint, $.document_relation_constraint, $.alternate_reading_constraint, $.same_entity_constraint)))
     ),
 
     attribute_comparison: $ => seq(
@@ -788,6 +785,10 @@ export default grammar({
       repeat1(seq('<', field('operand', $.capture_reference)))
     ),
 
+    next_word_constraint: $ => seq(
+      'next_word', '(', field('operand', $.capture_reference), ',', field('operand', $.capture_reference), ')'
+    ),
+
     // `$head -[labels]-> $dependent` points head → dependent, as UD draws a
     // basic edge. One production admits every combination of endpoint and
     // modifier; the compiler diagnoses the combinations it does not support,
@@ -834,12 +835,9 @@ export default grammar({
     // A named graph node. The named-group visual form is reused only in a
     // relation endpoint; restricting the body to one `node_pattern` keeps a
     // graph node free of a surface span or sequence width.
-    graph_node_binding: $ => seq(
-      '(?<',
-      field('name', $.identifier),
-      '>',
-      field('predicate', $.node_pattern),
-      ')'
+    graph_node_binding: $ => choice(
+      seq('(?<', field('name', $.identifier), '>', field('predicate', $.node_pattern), ')'),
+      seq(field('name', $.identifier), ':', field('predicate', $.node_pattern))
     ),
 
     // Either `*`, meaning any present basic dependency relation, or one or

@@ -1,0 +1,55 @@
+================================================================================
+compact captures and word adjacency
+:language(lingrep)
+================================================================================
+p := v:[upos=VERB] where $v -[obj]-> o:[], next_word($v, $o).
+q := !preceded_by([]) n:[] !followed_by([]).
+r := a:[] -[obj]-> b:[].
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (pattern_definition
+    name: (identifier)
+    pattern: (named_group
+      name: (identifier)
+      pattern: (node_pattern
+        (attribute
+          attribute: (attribute_key)
+          operator: (attribute_operator)
+          value: (value))))
+    where: (where_clause
+      constraint: (relation_constraint
+        head: (capture_reference
+          name: (identifier))
+        label: (label_set
+          term: (relation_label))
+        dependent: (graph_node_binding
+          name: (identifier)
+          predicate: (node_pattern)))
+      constraint: (next_word_constraint
+        operand: (capture_reference
+          name: (identifier))
+        operand: (capture_reference
+          name: (identifier)))))
+  (pattern_definition
+    name: (identifier)
+    pattern: (pattern_sequence
+      (not_preceded_by
+        body: (node_pattern))
+      (named_group
+        name: (identifier)
+        pattern: (node_pattern))
+      (not_followed_by
+        body: (node_pattern))))
+  (pattern_definition
+    name: (identifier)
+    pattern: (named_group
+      name: (identifier)
+      pattern: (node_pattern))
+    where: (focused_dependency
+      label: (label_set
+        term: (relation_label))
+      peer: (graph_node_binding
+        name: (identifier)
+        predicate: (node_pattern)))))

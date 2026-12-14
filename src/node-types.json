@@ -1968,6 +1968,22 @@
     }
   },
   {
+    "type": "next_word_constraint",
+    "named": true,
+    "fields": {
+      "operand": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "capture_reference",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "node_pattern",
     "named": true,
     "fields": {},
@@ -3989,6 +4005,10 @@
             "named": true
           },
           {
+            "type": "next_word_constraint",
+            "named": true
+          },
+          {
             "type": "order_constraint",
             "named": true
           },
@@ -4014,6 +4034,14 @@
   },
   {
     "type": "!=",
+    "named": false
+  },
+  {
+    "type": "!followed_by",
+    "named": false
+  },
+  {
+    "type": "!preceded_by",
     "named": false
   },
   {
@@ -4355,6 +4383,10 @@
   },
   {
     "type": "near",
+    "named": false
+  },
+  {
+    "type": "next_word",
     "named": false
   },
   {

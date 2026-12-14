@@ -24,3 +24,10 @@ q := (?<v> []) (?<o> []) where $v -[enhanced obj as $e]-> basic_head($o) measure
 out := (?<v> []) -[family(obj)]-> _.
 inward := [] <-[family(obj)]- [].
 counts := (?<v> []) where count($v -[family(obj)]-> []) as $n.
+pair := a:[] b:[] where next_word($a, $b).
+#       ^ variable.parameter
+#        ^ punctuation.special
+#                       ^ keyword
+negative := !preceded_by([]) a:[] !followed_by([]).
+#           ^ keyword
+#                                 ^ keyword
