@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const tokenFields = new Set([
+  'focused_dependency.incoming',
   'relation_constraint.boundary',
   'relation_constraint.path',
   'schema_entry.required',

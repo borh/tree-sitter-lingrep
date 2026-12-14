@@ -21,3 +21,6 @@ q := (?<v> []) (?<o> []) where $v -[enhanced obj as $e]-> basic_head($o) measure
 #                                                                        ^ keyword
 #                                                                                ^ function.builtin
 #                                                                                                         ^ variable.member
+out := (?<v> []) -[family(obj)]-> _.
+inward := [] <-[family(obj)]- [].
+counts := (?<v> []) where count($v -[family(obj)]-> []) as $n.

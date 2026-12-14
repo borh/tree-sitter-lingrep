@@ -34,3 +34,7 @@ pattern p := preceded_by([], within=document) not_preceded_by([]) followed_by([]
   where $a -[obj|@S|obl:*|obj@nsubj]-> $b, not $a -[*]-> _, $a -[nsubj]-> [upos=NOUN]{1,2} as $c, $a -[+ obj first nsubj]-> $b, $a -[+ obj last nsubj]-> $b, $a -[enhanced obj as $e]-> basic_head($b), not basic_head($a) -[enhanced nsubj]-> $b, $a < $b, $a.lemma = $b.lemma, span(word, $a.first@x -> $b)
   measure count(match.words[]) as $n, mean(($a -[*]-> []).length) as $m, max(tree(word).links.length) as $x, tree(bunsetsu).depth($a) as $d, count(tree(word).nodes.depth) as $q, count(tree(word).boundaries.open_links) as $r.
 fragment f := [].
+alternate_form := (?<w> []) where alternate($w, [lemma="北"]).
+link := (?<p> []) where relation(pas, $p.head -["ヲ"]-> _).
+identity_link := (?<a> []) where same_entity($a.head, _, membership=identity).
+other_link := (?<a> []) where same_entity($a.head, _, membership=nonidentical).

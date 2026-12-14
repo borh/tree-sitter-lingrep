@@ -217,10 +217,10 @@
 
 (span_constraint "span" @keyword)
 (document_relation_constraint "relation" @keyword)
-(document_relation_constraint ["-[" "]->"] @operator)
 (document_relation_constraint layer: (span_layer_name) @property)
-(span_constraint ["->" "-[" "]->"] @operator)
+(span_constraint "->" @operator)
 (alternate_reading_constraint "alternate" @keyword)
+(same_entity_constraint ["same_entity" "membership"] @keyword)
 (entity_membership_kind) @constant.builtin
 
 (annotation_test key: (span_layer_name) @property)
@@ -253,6 +253,5 @@
 (relation_constraint "as" @keyword)
 
 
-(focused_dependency ["-[" "]->" "<-[" "]-"] @operator)
+(focused_dependency ["<-[" "]-"] @operator)
 (dependent_count_constraint ["count" "as"] @keyword)
-(dependent_count_constraint ["-[" "]->"] @operator)
