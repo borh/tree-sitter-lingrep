@@ -26,9 +26,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_language_exists() {
-        // Just verify the LANGUAGE constant can be referenced
-        let _lang = LANGUAGE;
+    fn rust_parser_loads_the_generated_grammar() {
+        let mut parser = tree_sitter::Parser::new();
+        parser.set_language(&LANGUAGE.into()).unwrap();
+        let tree = parser
+            .parse("pair := a:[] b:[] where next_word($a, $b).", None)
+            .unwrap();
+        assert!(!tree.root_node().has_error());
     }
 
     #[test]

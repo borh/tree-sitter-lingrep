@@ -31,6 +31,12 @@
           ...
         }:
         let
+          # The WASI SDK downloaded by tree-sitter needs libtinfo on Linux.
+          wasmEnvironment = pkgs.lib.optionalString pkgs.stdenv.isLinux ''
+            export LD_LIBRARY_PATH="${
+              pkgs.lib.makeLibraryPath [ pkgs.ncurses ]
+            }''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          '';
           development-packages = [
             pkgs.bashInteractive
             pkgs.nodejs
@@ -41,7 +47,7 @@
         {
           formatter = pkgs.nixfmt;
           pre-commit.settings.hooks = {
-            nixfmt-rfc-style.enable = true;
+            nixfmt.enable = true;
             flake-checker.enable = true;
             grammar-abi = {
               enable = true;
@@ -56,6 +62,7 @@
             default = pkgs.mkShell {
               nativeBuildInputs = development-packages;
               shellHook = ''
+                ${wasmEnvironment}
                 ${config.pre-commit.installationScript}
                 # Resetting tty settings prevents issues after exiting the shell
                 ${pkgs.coreutils}/bin/stty sane
@@ -72,6 +79,7 @@
             name = "build-ts";
             runtimeInputs = development-packages;
             text = ''
+              ${wasmEnvironment}
               tree-sitter generate --abi=15 --report-states-for-rule '-' grammar.js
               tree-sitter generate --abi=15 grammar.js
               tree-sitter test
