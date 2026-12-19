@@ -11,45 +11,45 @@ antecedent := (?<a> [])
 
 (source_file
   (pattern_definition
-    (identifier)
-    (named_group
-      (identifier)
-      (node_pattern
+    name: (identifier)
+    pattern: (named_group
+      name: (identifier)
+      pattern: (node_pattern
         (attribute
-          (attribute_key)
-          (attribute_operator)
-          (value))))
-    (where_clause
-      (document_relation_constraint
-        (span_layer_name
+          attribute: (attribute_key)
+          operator: (attribute_operator)
+          value: (value))))
+    where: (where_clause
+      constraint: (document_relation_constraint
+        layer: (span_layer_name
           (identifier))
-        (span_operand
-          (capture_reference
-            (identifier))
-          (identifier))
-        (metadata_string)
-        (capture_reference
-          (identifier))
-        (graph_node_binding
-          (identifier)
-          (node_pattern
+        source: (span_operand
+          capture: (capture_reference
+            name: (identifier))
+          position: (identifier))
+        label: (metadata_string)
+        edge: (capture_reference
+          name: (identifier))
+        target: (graph_node_binding
+          name: (identifier)
+          predicate: (node_pattern
             (attribute
-              (attribute_key)
-              (attribute_operator)
-              (value)))))))
+              attribute: (attribute_key)
+              operator: (attribute_operator)
+              value: (value)))))))
   (pattern_definition
-    (identifier)
-    (named_group
-      (identifier)
-      (node_pattern))
-    (where_clause
-      (document_relation_constraint
-        (span_layer_name
+    name: (identifier)
+    pattern: (named_group
+      name: (identifier)
+      pattern: (node_pattern))
+    where: (where_clause
+      constraint: (document_relation_constraint
+        layer: (span_layer_name
           (identifier)
           (identifier))
-        (anonymous_dependency_node)
-        (metadata_string)
-        (span_operand
-          (capture_reference
-            (identifier))
-          (identifier))))))
+        source: (anonymous_dependency_node)
+        label: (metadata_string)
+        target: (span_operand
+          capture: (capture_reference
+            name: (identifier))
+          position: (identifier))))))

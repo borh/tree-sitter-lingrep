@@ -36,15 +36,15 @@ pattern p := (?<head> []) (?<phrase> []+) (?<tail> []).
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (quantified_pattern
-          (node_pattern)
-          (quantifier)))
-      (named_group
+          body: (node_pattern)
+          operator: (quantifier)))
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern)))))
 

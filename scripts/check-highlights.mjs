@@ -5,7 +5,8 @@
 // resolve a doubly captured span differently: the lingrep-web editor keeps the
 // earlier pattern's capture, while the tree-sitter CLI highlighter keeps the
 // later one and drops the earlier match's remaining captures.
-import { execFileSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -20,41 +21,46 @@ const keywords = new Set();
   }
 })(JSON.parse(readFileSync('src/grammar.json', 'utf8')).rules);
 
-const fixtures = readdirSync('test/highlight').map((name) => join('test/highlight', name));
-const output = execFileSync(
-  'tree-sitter',
-  ['query', '--captures', 'queries/lingrep/highlights.scm', ...fixtures],
-  { encoding: 'utf8', maxBuffer: 1 << 28 },
-);
+const { Parser, Language, Query } = await import(pathToFileURL(process.argv[2]));
+await Parser.init();
+const language = await Language.load('tree-sitter-lingrep.wasm');
+const parser = new Parser();
+parser.setLanguage(language);
+const query = new Query(language, readFileSync('queries/lingrep/highlights.scm', 'utf8'));
+
+// The native test runner checks the same cases against the generated C parser.
+const compact = tree => tree.trim().replace(/\s+/g, ' ');
+let count = 0;
+for (const file of readdirSync('test/corpus')) {
+  const text = readFileSync(join('test/corpus', file), 'utf8');
+  const sections = text.split(/^={3,}[ \t]*$/m);
+  for (let i = 1; i < sections.length; i += 2) {
+    const title = sections[i];
+    const body = sections[i + 1];
+    const [source, expected] = body.split(/^-{3,}\s*$/m);
+    const tree = parser.parse(source);
+    const label = file + ' ' + title.trim();
+    assert.equal(tree.rootNode.hasError, title.includes(':error'), label);
+    if (!tree.rootNode.hasError) assert.equal(compact(tree.rootNode.toString()), compact(expected), label);
+    tree.delete();
+    count++;
+  }
+}
+console.log(count + ' WASM corpus cases passed');
 
 const captured = new Set();
-const facesBySpan = new Map();
-let file;
-for (const line of output.split('\n')) {
-  if (!line.startsWith(' ')) {
-    file = line;
-    continue;
+for (const file of readdirSync('test/highlight')) {
+  const tree = parser.parse(readFileSync(join('test/highlight', file), 'utf8'));
+  const spans = new Set();
+  for (const { name, node } of query.captures(tree.rootNode)) {
+    const span = node.startIndex + '-' + node.endIndex;
+    assert(!spans.has(span), file + ' duplicate capture at ' + span + ' ' + node.text);
+    spans.add(span);
+    if (!plainFaces.has(name)) {
+      for (const word of node.text.split(/[^A-Za-z_]+/)) captured.add(word);
+    }
   }
-  const match = line.match(/capture: \d+ - ([\w.]+), start: (\(\d+, \d+\)), end: (\(\d+, \d+\)), text: `([^`]*)`/);
-  if (!match) continue;
-  const [, face, start, end, text] = match;
-  const span = `${file} ${start}-${end} \`${text}\``;
-  facesBySpan.set(span, (facesBySpan.get(span) ?? []).concat(face));
-  if (plainFaces.has(face)) continue;
-  for (const word of text.split(/[^A-Za-z_]+/)) captured.add(word);
+  tree.delete();
 }
-
-let failed = false;
-const missing = [...keywords].filter((keyword) => !captured.has(keyword)).sort();
-if (missing.length > 0) {
-  console.error(`keywords without a highlight capture in test/highlight: ${missing.join(' ')}`);
-  failed = true;
-}
-for (const [span, faces] of facesBySpan) {
-  if (faces.length > 1) {
-    console.error(`${span} is captured ${faces.length} times: ${faces.join(', ')}`);
-    failed = true;
-  }
-}
-if (failed) process.exit(1);
-console.log(`${keywords.size} keywords captured; no span is captured twice`);
+assert.deepEqual([...keywords].filter(word => !captured.has(word)).sort(), []);
+console.log(keywords.size + ' keywords captured without duplicate spans');

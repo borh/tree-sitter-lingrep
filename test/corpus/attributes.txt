@@ -27,7 +27,7 @@ tilde_in_conjunction := [upos=VERB & unidic.cform ~ 終止形].
         attribute: (attribute_key)
         operator: (attribute_operator)
         value: (value
-          (regex)))))
+          regex: (regex)))))
   (pattern_definition
     name: (identifier)
     pattern: (node_pattern
@@ -42,7 +42,7 @@ tilde_in_conjunction := [upos=VERB & unidic.cform ~ 終止形].
         attribute: (attribute_key)
         operator: (attribute_operator)
         value: (value
-          (regex)))))
+          regex: (regex)))))
   (pattern_definition
     name: (identifier)
     pattern: (node_pattern
@@ -61,11 +61,11 @@ tilde_in_conjunction := [upos=VERB & unidic.cform ~ 終止形].
     name: (identifier)
     pattern: (node_pattern
       (attribute_conjunction
-        (attribute
+        operand: (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value))
-        (attribute
+        operand: (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value))))))
@@ -90,12 +90,12 @@ source := [unidic.surface=x] [text=surface].
   (pattern_definition
     name: (identifier)
     pattern: (pattern_sequence
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value)))
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
@@ -118,7 +118,7 @@ spaced := [text ~ /a b/].
         attribute: (attribute_key)
         operator: (attribute_operator)
         value: (value
-          (regex)))))
+          regex: (regex)))))
   (pattern_definition
     name: (identifier)
     pattern: (node_pattern
@@ -126,7 +126,7 @@ spaced := [text ~ /a b/].
         attribute: (attribute_key)
         operator: (attribute_operator)
         value: (value
-          (regex))))))
+          regex: (regex))))))
 
 ================================================================================
 near test with a similarity threshold, and its negation
@@ -150,20 +150,20 @@ pattern p := [unidic.orthbase near 研究 >= 0.6] [text not near near >= 1 & upo
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value)
           threshold: (similarity_threshold)))
-      (node_pattern
+      item: (node_pattern
         (attribute_conjunction
-          (attribute
+          operand: (attribute
             attribute: (attribute_key)
             operator: (attribute_operator)
             value: (value)
             threshold: (similarity_threshold))
-          (attribute
+          operand: (attribute
             attribute: (attribute_key)
             operator: (attribute_operator)
             value: (value)))))))

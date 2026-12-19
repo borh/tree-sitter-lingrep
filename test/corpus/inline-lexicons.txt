@@ -40,11 +40,11 @@ pattern lexicon := lexicon by term segments patterns.
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (bare_element)
-      (bare_element)
-      (bare_element)
-      (bare_element)
-      (bare_element))))
+      item: (bare_element)
+      item: (bare_element)
+      item: (bare_element)
+      item: (bare_element)
+      item: (bare_element))))
 
 ================================================================================
 patterns is structural only as a policy subject

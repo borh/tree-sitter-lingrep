@@ -16,22 +16,22 @@ pattern semantic_error := (?<unit> a) same_as($unit, by=unidic.surface).
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (same_as
+      item: (same_as
         capture: (capture_reference
           name: (identifier)))))
   (pattern_definition
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (pattern_sequence
-          (bare_element)
-          (bare_element)))
-      (same_as
+          item: (bare_element)
+          item: (bare_element)))
+      item: (same_as
         capture: (capture_reference
           name: (identifier))
         attribute: (attribute_key))))
@@ -39,14 +39,14 @@ pattern semantic_error := (?<unit> a) same_as($unit, by=unidic.surface).
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (same_as
+      item: (same_as
         capture: (capture_reference
           name: (identifier))
         attribute: (attribute_key))
-      (same_as
+      item: (same_as
         capture: (capture_reference
           name: (identifier))
         attribute: (attribute_key))))
@@ -54,17 +54,17 @@ pattern semantic_error := (?<unit> a) same_as($unit, by=unidic.surface).
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (parenthesized_pattern
+      item: (parenthesized_pattern
         (named_group
           name: (identifier)
           pattern: (alternation
-            (bare_element)
-            (bare_element))))
-      (quantified_pattern
-        (same_as
+            alternative: (bare_element)
+            alternative: (bare_element))))
+      item: (quantified_pattern
+        body: (same_as
           capture: (capture_reference
             name: (identifier)))
-        (quantifier))))
+        operator: (quantifier))))
   (pattern_definition
     kind: (definition_kind)
     name: (identifier)
@@ -77,10 +77,10 @@ pattern semantic_error := (?<unit> a) same_as($unit, by=unidic.surface).
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (same_as
+      item: (same_as
         capture: (capture_reference
           name: (identifier))
         attribute: (attribute_key)))))

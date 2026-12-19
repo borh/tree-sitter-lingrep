@@ -14,8 +14,8 @@ pattern not_any_reference := [feat.Number not has any @numbers].
   (set_definition
     name: (identifier)
     members: (value_set
-      (value)
-      (value)))
+      member: (value)
+      member: (value)))
   (pattern_definition
     kind: (definition_kind)
     name: (identifier)
@@ -32,8 +32,8 @@ pattern not_any_reference := [feat.Number not has any @numbers].
         attribute: (attribute_key)
         operator: (attribute_operator)
         values: (value_set
-          (value)
-          (value)))))
+          member: (value)
+          member: (value)))))
   (pattern_definition
     kind: (definition_kind)
     name: (identifier)
@@ -120,19 +120,19 @@ pattern layered := (?<capture> [feat.Gender[psor] has Fem & feat.Number has Sing
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern
           (attribute_conjunction
-            (attribute
+            operand: (attribute
               attribute: (attribute_key)
               operator: (attribute_operator)
               value: (value))
-            (attribute
+            operand: (attribute
               attribute: (attribute_key)
               operator: (attribute_operator)
               value: (value)))))
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
@@ -224,13 +224,13 @@ pattern verb := [upos=VERB].
       (labels_field
         attribute: (attribute_key)
         value: (labels_name_list
-          (metadata_string)
-          (metadata_string)))
+          member: (metadata_string)
+          member: (metadata_string)))
       (labels_field
         attribute: (attribute_key)
         value: (value_set
-          (value)
-          (value)))))
+          member: (value)
+          member: (value)))))
   (pattern_definition
     kind: (definition_kind)
     name: (identifier)
@@ -239,3 +239,65 @@ pattern verb := [upos=VERB].
         attribute: (attribute_key)
         operator: (attribute_operator)
         value: (value)))))
+
+==================
+Literal any and commented sets
+==================
+set S := {one, # entry
+  two}.
+p := [miscset.tag has any] [miscset.tag not has any] [upos in {NOUN, # word
+  VERB}].
+q := x:[] where span(c, $x[feature in {one, # property
+  two}]).
+
+---
+
+(source_file
+  (set_definition
+    name: (identifier)
+    members: (value_set
+      member: (value)
+      (comment)
+      member: (value)))
+  (pattern_definition
+    name: (identifier)
+    pattern: (pattern_sequence
+      item: (node_pattern
+        (attribute
+          attribute: (attribute_key)
+          operator: (attribute_operator)
+          value: (value)))
+      item: (node_pattern
+        (attribute
+          attribute: (attribute_key)
+          operator: (attribute_operator)
+          value: (value)))
+      item: (node_pattern
+        (attribute
+          attribute: (attribute_key)
+          operator: (attribute_operator)
+          values: (value_set
+            member: (value)
+            (comment)
+            member: (value))))))
+  (pattern_definition
+    name: (identifier)
+    pattern: (named_group
+      name: (identifier)
+      pattern: (node_pattern))
+    where: (where_clause
+      constraint: (span_constraint
+        layer: (span_layer_name
+          (identifier))
+        operand: (span_operand
+          capture: (capture_reference
+            name: (identifier))
+          (span_selector
+            property: (span_property_test
+              key: (span_layer_name
+                (identifier))
+              operator: (attribute_operator)
+              values: (span_value_set
+                member: (identifier)
+                (comment)
+                member: (identifier)))))))))

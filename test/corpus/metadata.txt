@@ -49,13 +49,13 @@ p := a.
       key: (identifier)
       type: (metadata_type)
       members: (metadata_value_set
-        (metadata_string)
-        (metadata_string)))
+        member: (metadata_string)
+        member: (metadata_string)))
     (schema_entry
       key: (identifier)
       type: (metadata_type)
       members: (metadata_value_set
-        (metadata_string)))
+        member: (metadata_string)))
     (schema_entry
       key: (identifier)
       type: (metadata_type)))
@@ -236,7 +236,7 @@ pattern p := [text=well].
       attribute: (attribute_key)
       operator: (attribute_operator)
       value: (value
-        (regex))))
+        regex: (regex))))
   (skip_entry
     key: (identifier)
     value: (metadata_none))
@@ -485,10 +485,10 @@ inflected := ((?<past> []) | (?<nonpast> [])).
     name: (identifier)
     pattern: (parenthesized_pattern
       (alternation
-        (named_group
+        alternative: (named_group
           name: (identifier)
           pattern: (node_pattern))
-        (named_group
+        alternative: (named_group
           name: (identifier)
           pattern: (node_pattern))))))
 

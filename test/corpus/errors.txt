@@ -1,71 +1,185 @@
-================================================================================
-Removed equality and conjunction spellings
+====================
+Removed colon equality
 :error
-:language(lingrep)
-================================================================================
-bad_colon := [unidic.cform: 意志推量形].
-bad_semicolon := [upos=VERB; unidic.cform=終止形].
-bad_adjacency := [upos=VERB unidic.cform=終止形].
+====================
+p := [unidic.cform: 意志推量形].
 
---------------------------------------------------------------------------------
+---
 
-================================================================================
-Standalone expressions and an unopened block terminator
+
+
+====================
+Removed semicolon conjunction
 :error
-:language(lingrep)
-================================================================================
+====================
+p := [upos=VERB; unidic.cform=終止形].
+
+---
+
+
+
+====================
+Missing conjunction
+:error
+====================
+p := [upos=VERB unidic.cform=終止形].
+
+---
+
+
+
+====================
+Standalone expression
+:error
+====================
 [upos=VERB]
+
+---
+
+
+
+====================
+Unopened block terminator
+:error
+====================
 end
 
---------------------------------------------------------------------------------
+---
 
-================================================================================
-Unclosed defaults and schema blocks
+
+
+====================
+Unclosed defaults
 :error
-:language(lingrep)
-================================================================================
+====================
 defaults
-  category: "test"
+ category: "test"
 
+---
+
+
+
+====================
+Unclosed schema
+:error
+====================
 schema
-  layer: string
+ layer: string
 
+---
+
+
+
+====================
+Missing closing bracket
 :error
-:language(lingrep)
-================================================================================
+====================
+p := [text=value.
 
-[<error> key=value  # Missing closing bracket
+---
 
---------------------------------------------------------------------------------
 
-================================================================================
-Invalid boolean operator in attributes
+
+====================
+Doubled conjunction
 :error
-:language(lingrep)
-================================================================================
-[custom.key1=val1 && custom.key2=val2]  # && not allowed, only single &
+====================
+p := [custom.key1=val1 && custom.key2=val2].
 
---------------------------------------------------------------------------------
+---
 
-================================================================================
-Unquoted and null metadata values
+
+
+====================
+Unquoted metadata
 :error
-:language(lingrep)
-================================================================================
+====================
 status: experimental
-source: null
---------------------------------------------------------------------------------
 
-================================================================================
-Malformed finite predicates
+---
+
+
+
+====================
+Null metadata
 :error
-:language(lingrep)
-================================================================================
-empty := [text in {}].
-scalar := [text in value].
-set := [text != {value}].
+====================
+source: null
 
---------------------------------------------------------------------------------
+---
+
+
+
+====================
+Empty set
+:error
+====================
+p := [text in {}].
+
+---
+
+
+
+====================
+Scalar set
+:error
+====================
+p := [text in value].
+
+---
+
+
+
+====================
+Set inequality
+:error
+====================
+p := [text != {value}].
+
+---
+
+
+
+====================
+Glued negative membership
+:error
+====================
+p := [upos notin {NOUN}].
+
+---
+
+
+
+====================
+Glued set intersection
+:error
+====================
+p := [feat.Case hasany {A}].
+
+---
+
+
+
+====================
+Unclosed regex
+:error
+====================
+p := [lemma ~ /unfinished].
+
+---
+
+
+
+====================
+Multiline regex
+:error
+====================
+p := [lemma ~ /first
+second/].
+
+---
+
+
 
 ================================================================================
 Malformed previous-token assertion
@@ -76,18 +190,61 @@ bad := preceded_by() [text=a].
 
 --------------------------------------------------------------------------------
 
-================================================================================
-Malformed span equality
+
+
+====================
+Malformed span equality bare
 :error
-:language(lingrep)
-================================================================================
+====================
 bare := same_as.
+
+---
+
+
+
+====================
+Malformed span equality missing_dollar
+:error
+====================
 missing_dollar := (?<unit> a) same_as(unit).
+
+---
+
+
+
+====================
+Malformed span equality missing_name
+:error
+====================
 missing_name := (?<unit> a) same_as($).
+
+---
+
+
+
+====================
+Malformed span equality extra_argument
+:error
+====================
 extra_argument := (?<unit> a) same_as($unit, by=text, extra=x).
+
+---
+
+
+
+====================
+Sentence end followed by a bare element
+====================
 outside := $unit.
 
---------------------------------------------------------------------------------
+---
+
+(source_file
+  (pattern_definition
+    name: (identifier)
+    pattern: (pattern_sequence
+      item: (sentence_end)
+      item: (bare_element))))
 
 ================================================================================
 A negation operand must be parenthesized or a reference
@@ -98,46 +255,135 @@ bad := [!text=a].
 
 --------------------------------------------------------------------------------
 
-================================================================================
-Malformed ordered keys
+
+
+====================
+Malformed ordered keys pattern empty
 :error
-:language(lingrep)
-================================================================================
+====================
 key: []
 pattern empty := [].
 
+---
+
+
+
+====================
+Malformed ordered keys pattern old_map
+:error
+====================
 key: {$head: "norm"}
 pattern old_map := (?<head> []).
 
+---
+
+
+
+====================
+A count projection is checked during binding
+====================
 key: [$head]
 pattern missing_attribute := (?<head> []).
 
+---
+
+(source_file
+  (key_entry
+    key: (identifier)
+    value: (key_projection_list
+      (count_key_projection
+        capture: (capture_reference
+          name: (identifier)))))
+  (pattern_definition
+    kind: (definition_kind)
+    name: (identifier)
+    pattern: (named_group
+      name: (identifier)
+      pattern: (node_pattern))))
+
+====================
+Malformed ordered keys pattern unknown_attribute
+:error
+====================
 key: [$head.normm]
 pattern unknown_attribute := (?<head> []).
 
+---
+
+
+
+====================
+Malformed ordered keys pattern missing_bracket
+:error
+====================
 key: [unidic.pos1
 pattern missing_bracket := [].
 
---------------------------------------------------------------------------------
+---
 
-================================================================================
-Malformed inline lexicons and lexical projections
+
+
+====================
+Malformed inline lexicons and lexical projections lexicon empty_by by []
 :error
-:language(lingrep)
-================================================================================
+====================
 lexicon empty_by by [] := {"大学"}.
-lexicon empty_members by [text] := {}.
-lexicon unquoted by [text] := {大学}.
-pattern nested := lexicon words by [text] := {"大学"}..
-lexicon := [].
 
+---
+
+
+
+====================
+Malformed inline lexicons and lexical projections lexicon empty_members by [text]
+:error
+====================
+lexicon empty_members by [text] := {}.
+
+---
+
+
+
+====================
+Malformed inline lexicons and lexical projections lexicon unquoted by [text]
+:error
+====================
+lexicon unquoted by [text] := {大学}.
+
+---
+
+
+
+====================
+Malformed inline lexicons and lexical projections pattern nested
+:error
+====================
+pattern nested := lexicon words by [text] := {"大学"}..
+
+---
+
+
+
+====================
+Malformed inline lexicons and lexical projections pattern missing_segment_attribute
+:error
+====================
 key: [segments()]
 pattern missing_segment_attribute := [].
 
+---
+
+
+
+====================
+Malformed inline lexicons and lexical projections pattern missing_lexical_key_bracket
+:error
+====================
 key: [term
 pattern missing_lexical_key_bracket := [].
 
---------------------------------------------------------------------------------
+---
+
+
 
 ================================================================================
 Derived basic head does not accept a bare name
@@ -149,6 +395,8 @@ pattern bare_name := (?<dependent> [])
 
 --------------------------------------------------------------------------------
 
+
+
 ================================================================================
 Derived basic head does not accept a graph-node binder
 :error
@@ -158,6 +406,8 @@ pattern graph_binder := (?<dependent> [])
   where basic_head((?<node> [])) -[enhanced *]-> $dependent.
 
 --------------------------------------------------------------------------------
+
+
 
 ================================================================================
 A labels entry with a scalar value
@@ -169,6 +419,8 @@ p := [text=あ].
 
 --------------------------------------------------------------------------------
 
+
+
 ================================================================================
 An empty labels entry
 :error
@@ -178,6 +430,8 @@ labels: {}
 p := [text=あ].
 
 --------------------------------------------------------------------------------
+
+
 
 ================================================================================
 A spaced feature key

@@ -40,5 +40,4 @@ target/
 *.zip
 *.jar
 
-/Cargo.lock
 /.pre-commit-config.yaml

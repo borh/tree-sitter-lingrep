@@ -1,5 +1,143 @@
 [
   {
+    "type": "_metadata_value",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "metadata_boolean",
+        "named": true
+      },
+      {
+        "type": "metadata_list",
+        "named": true
+      },
+      {
+        "type": "metadata_map",
+        "named": true
+      },
+      {
+        "type": "metadata_none",
+        "named": true
+      },
+      {
+        "type": "metadata_number",
+        "named": true
+      },
+      {
+        "type": "metadata_string",
+        "named": true
+      }
+    ]
+  },
+  {
+    "type": "_pattern",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "alternation",
+        "named": true
+      },
+      {
+        "type": "any_order",
+        "named": true
+      },
+      {
+        "type": "bare_element",
+        "named": true
+      },
+      {
+        "type": "followed_by",
+        "named": true
+      },
+      {
+        "type": "intersection",
+        "named": true
+      },
+      {
+        "type": "named_group",
+        "named": true
+      },
+      {
+        "type": "named_pattern_reference",
+        "named": true
+      },
+      {
+        "type": "node_pattern",
+        "named": true
+      },
+      {
+        "type": "not_followed_by",
+        "named": true
+      },
+      {
+        "type": "not_preceded_by",
+        "named": true
+      },
+      {
+        "type": "parenthesized_pattern",
+        "named": true
+      },
+      {
+        "type": "pattern_reference",
+        "named": true
+      },
+      {
+        "type": "pattern_sequence",
+        "named": true
+      },
+      {
+        "type": "preceded_by",
+        "named": true
+      },
+      {
+        "type": "quantified_pattern",
+        "named": true
+      },
+      {
+        "type": "same_as",
+        "named": true
+      },
+      {
+        "type": "sentence_end",
+        "named": true
+      },
+      {
+        "type": "sentence_start",
+        "named": true
+      }
+    ]
+  },
+  {
+    "type": "_test",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "attribute",
+        "named": true
+      },
+      {
+        "type": "attribute_conjunction",
+        "named": true
+      },
+      {
+        "type": "parenthesized_test",
+        "named": true
+      },
+      {
+        "type": "test_disjunction",
+        "named": true
+      },
+      {
+        "type": "test_negation",
+        "named": true
+      },
+      {
+        "type": "test_reference",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "alternate_reading_constraint",
     "named": true,
     "fields": {
@@ -28,80 +166,81 @@
   {
     "type": "alternation",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "any_order",
-          "named": true
-        },
-        {
-          "type": "bare_element",
-          "named": true
-        },
-        {
-          "type": "followed_by",
-          "named": true
-        },
-        {
-          "type": "intersection",
-          "named": true
-        },
-        {
-          "type": "named_group",
-          "named": true
-        },
-        {
-          "type": "named_pattern_reference",
-          "named": true
-        },
-        {
-          "type": "node_pattern",
-          "named": true
-        },
-        {
-          "type": "not_followed_by",
-          "named": true
-        },
-        {
-          "type": "not_preceded_by",
-          "named": true
-        },
-        {
-          "type": "parenthesized_pattern",
-          "named": true
-        },
-        {
-          "type": "pattern_reference",
-          "named": true
-        },
-        {
-          "type": "pattern_sequence",
-          "named": true
-        },
-        {
-          "type": "preceded_by",
-          "named": true
-        },
-        {
-          "type": "quantified_pattern",
-          "named": true
-        },
-        {
-          "type": "same_as",
-          "named": true
-        },
-        {
-          "type": "sentence_end",
-          "named": true
-        },
-        {
-          "type": "sentence_start",
-          "named": true
-        }
-      ]
+    "fields": {
+      "alternative": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "any_order",
+            "named": true
+          },
+          {
+            "type": "bare_element",
+            "named": true
+          },
+          {
+            "type": "followed_by",
+            "named": true
+          },
+          {
+            "type": "intersection",
+            "named": true
+          },
+          {
+            "type": "named_group",
+            "named": true
+          },
+          {
+            "type": "named_pattern_reference",
+            "named": true
+          },
+          {
+            "type": "node_pattern",
+            "named": true
+          },
+          {
+            "type": "not_followed_by",
+            "named": true
+          },
+          {
+            "type": "not_preceded_by",
+            "named": true
+          },
+          {
+            "type": "parenthesized_pattern",
+            "named": true
+          },
+          {
+            "type": "pattern_reference",
+            "named": true
+          },
+          {
+            "type": "pattern_sequence",
+            "named": true
+          },
+          {
+            "type": "preceded_by",
+            "named": true
+          },
+          {
+            "type": "quantified_pattern",
+            "named": true
+          },
+          {
+            "type": "same_as",
+            "named": true
+          },
+          {
+            "type": "sentence_end",
+            "named": true
+          },
+          {
+            "type": "sentence_start",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -310,75 +449,7 @@
         "required": true,
         "types": [
           {
-            "type": "alternation",
-            "named": true
-          },
-          {
-            "type": "any_order",
-            "named": true
-          },
-          {
-            "type": "bare_element",
-            "named": true
-          },
-          {
-            "type": "followed_by",
-            "named": true
-          },
-          {
-            "type": "intersection",
-            "named": true
-          },
-          {
-            "type": "named_group",
-            "named": true
-          },
-          {
-            "type": "named_pattern_reference",
-            "named": true
-          },
-          {
-            "type": "node_pattern",
-            "named": true
-          },
-          {
-            "type": "not_followed_by",
-            "named": true
-          },
-          {
-            "type": "not_preceded_by",
-            "named": true
-          },
-          {
-            "type": "parenthesized_pattern",
-            "named": true
-          },
-          {
-            "type": "pattern_reference",
-            "named": true
-          },
-          {
-            "type": "pattern_sequence",
-            "named": true
-          },
-          {
-            "type": "preceded_by",
-            "named": true
-          },
-          {
-            "type": "quantified_pattern",
-            "named": true
-          },
-          {
-            "type": "same_as",
-            "named": true
-          },
-          {
-            "type": "sentence_end",
-            "named": true
-          },
-          {
-            "type": "sentence_start",
+            "type": "_pattern",
             "named": true
           }
         ]
@@ -503,28 +574,29 @@
   {
     "type": "attribute_conjunction",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "attribute",
-          "named": true
-        },
-        {
-          "type": "parenthesized_test",
-          "named": true
-        },
-        {
-          "type": "test_negation",
-          "named": true
-        },
-        {
-          "type": "test_reference",
-          "named": true
-        }
-      ]
+    "fields": {
+      "operand": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "attribute",
+            "named": true
+          },
+          {
+            "type": "parenthesized_test",
+            "named": true
+          },
+          {
+            "type": "test_negation",
+            "named": true
+          },
+          {
+            "type": "test_reference",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1013,75 +1085,7 @@
         "required": true,
         "types": [
           {
-            "type": "alternation",
-            "named": true
-          },
-          {
-            "type": "any_order",
-            "named": true
-          },
-          {
-            "type": "bare_element",
-            "named": true
-          },
-          {
-            "type": "followed_by",
-            "named": true
-          },
-          {
-            "type": "intersection",
-            "named": true
-          },
-          {
-            "type": "named_group",
-            "named": true
-          },
-          {
-            "type": "named_pattern_reference",
-            "named": true
-          },
-          {
-            "type": "node_pattern",
-            "named": true
-          },
-          {
-            "type": "not_followed_by",
-            "named": true
-          },
-          {
-            "type": "not_preceded_by",
-            "named": true
-          },
-          {
-            "type": "parenthesized_pattern",
-            "named": true
-          },
-          {
-            "type": "pattern_reference",
-            "named": true
-          },
-          {
-            "type": "pattern_sequence",
-            "named": true
-          },
-          {
-            "type": "preceded_by",
-            "named": true
-          },
-          {
-            "type": "quantified_pattern",
-            "named": true
-          },
-          {
-            "type": "same_as",
-            "named": true
-          },
-          {
-            "type": "sentence_end",
-            "named": true
-          },
-          {
-            "type": "sentence_start",
+            "type": "_pattern",
             "named": true
           }
         ]
@@ -1246,76 +1250,77 @@
   {
     "type": "intersection",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "any_order",
-          "named": true
-        },
-        {
-          "type": "bare_element",
-          "named": true
-        },
-        {
-          "type": "followed_by",
-          "named": true
-        },
-        {
-          "type": "named_group",
-          "named": true
-        },
-        {
-          "type": "named_pattern_reference",
-          "named": true
-        },
-        {
-          "type": "node_pattern",
-          "named": true
-        },
-        {
-          "type": "not_followed_by",
-          "named": true
-        },
-        {
-          "type": "not_preceded_by",
-          "named": true
-        },
-        {
-          "type": "parenthesized_pattern",
-          "named": true
-        },
-        {
-          "type": "pattern_reference",
-          "named": true
-        },
-        {
-          "type": "pattern_sequence",
-          "named": true
-        },
-        {
-          "type": "preceded_by",
-          "named": true
-        },
-        {
-          "type": "quantified_pattern",
-          "named": true
-        },
-        {
-          "type": "same_as",
-          "named": true
-        },
-        {
-          "type": "sentence_end",
-          "named": true
-        },
-        {
-          "type": "sentence_start",
-          "named": true
-        }
-      ]
+    "fields": {
+      "operand": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "any_order",
+            "named": true
+          },
+          {
+            "type": "bare_element",
+            "named": true
+          },
+          {
+            "type": "followed_by",
+            "named": true
+          },
+          {
+            "type": "named_group",
+            "named": true
+          },
+          {
+            "type": "named_pattern_reference",
+            "named": true
+          },
+          {
+            "type": "node_pattern",
+            "named": true
+          },
+          {
+            "type": "not_followed_by",
+            "named": true
+          },
+          {
+            "type": "not_preceded_by",
+            "named": true
+          },
+          {
+            "type": "parenthesized_pattern",
+            "named": true
+          },
+          {
+            "type": "pattern_reference",
+            "named": true
+          },
+          {
+            "type": "pattern_sequence",
+            "named": true
+          },
+          {
+            "type": "preceded_by",
+            "named": true
+          },
+          {
+            "type": "quantified_pattern",
+            "named": true
+          },
+          {
+            "type": "same_as",
+            "named": true
+          },
+          {
+            "type": "sentence_end",
+            "named": true
+          },
+          {
+            "type": "sentence_start",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1485,16 +1490,17 @@
   {
     "type": "labels_name_list",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "metadata_string",
-          "named": true
-        }
-      ]
+    "fields": {
+      "member": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "metadata_string",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1671,27 +1677,7 @@
         "required": true,
         "types": [
           {
-            "type": "metadata_boolean",
-            "named": true
-          },
-          {
-            "type": "metadata_list",
-            "named": true
-          },
-          {
-            "type": "metadata_map",
-            "named": true
-          },
-          {
-            "type": "metadata_none",
-            "named": true
-          },
-          {
-            "type": "metadata_number",
-            "named": true
-          },
-          {
-            "type": "metadata_string",
+            "type": "_metadata_value",
             "named": true
           }
         ]
@@ -1707,27 +1693,7 @@
       "required": false,
       "types": [
         {
-          "type": "metadata_boolean",
-          "named": true
-        },
-        {
-          "type": "metadata_list",
-          "named": true
-        },
-        {
-          "type": "metadata_map",
-          "named": true
-        },
-        {
-          "type": "metadata_none",
-          "named": true
-        },
-        {
-          "type": "metadata_number",
-          "named": true
-        },
-        {
-          "type": "metadata_string",
+          "type": "_metadata_value",
           "named": true
         }
       ]
@@ -1775,27 +1741,7 @@
         "required": true,
         "types": [
           {
-            "type": "metadata_boolean",
-            "named": true
-          },
-          {
-            "type": "metadata_list",
-            "named": true
-          },
-          {
-            "type": "metadata_map",
-            "named": true
-          },
-          {
-            "type": "metadata_none",
-            "named": true
-          },
-          {
-            "type": "metadata_number",
-            "named": true
-          },
-          {
-            "type": "metadata_string",
+            "type": "_metadata_value",
             "named": true
           }
         ]
@@ -1805,16 +1751,17 @@
   {
     "type": "metadata_value_set",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "metadata_string",
-          "named": true
-        }
-      ]
+    "fields": {
+      "member": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "metadata_string",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1836,75 +1783,7 @@
         "required": true,
         "types": [
           {
-            "type": "alternation",
-            "named": true
-          },
-          {
-            "type": "any_order",
-            "named": true
-          },
-          {
-            "type": "bare_element",
-            "named": true
-          },
-          {
-            "type": "followed_by",
-            "named": true
-          },
-          {
-            "type": "intersection",
-            "named": true
-          },
-          {
-            "type": "named_group",
-            "named": true
-          },
-          {
-            "type": "named_pattern_reference",
-            "named": true
-          },
-          {
-            "type": "node_pattern",
-            "named": true
-          },
-          {
-            "type": "not_followed_by",
-            "named": true
-          },
-          {
-            "type": "not_preceded_by",
-            "named": true
-          },
-          {
-            "type": "parenthesized_pattern",
-            "named": true
-          },
-          {
-            "type": "pattern_reference",
-            "named": true
-          },
-          {
-            "type": "pattern_sequence",
-            "named": true
-          },
-          {
-            "type": "preceded_by",
-            "named": true
-          },
-          {
-            "type": "quantified_pattern",
-            "named": true
-          },
-          {
-            "type": "same_as",
-            "named": true
-          },
-          {
-            "type": "sentence_end",
-            "named": true
-          },
-          {
-            "type": "sentence_start",
+            "type": "_pattern",
             "named": true
           }
         ]
@@ -2002,27 +1881,7 @@
       "required": false,
       "types": [
         {
-          "type": "attribute",
-          "named": true
-        },
-        {
-          "type": "attribute_conjunction",
-          "named": true
-        },
-        {
-          "type": "parenthesized_test",
-          "named": true
-        },
-        {
-          "type": "test_disjunction",
-          "named": true
-        },
-        {
-          "type": "test_negation",
-          "named": true
-        },
-        {
-          "type": "test_reference",
+          "type": "_test",
           "named": true
         }
       ]
@@ -2037,75 +1896,7 @@
         "required": true,
         "types": [
           {
-            "type": "alternation",
-            "named": true
-          },
-          {
-            "type": "any_order",
-            "named": true
-          },
-          {
-            "type": "bare_element",
-            "named": true
-          },
-          {
-            "type": "followed_by",
-            "named": true
-          },
-          {
-            "type": "intersection",
-            "named": true
-          },
-          {
-            "type": "named_group",
-            "named": true
-          },
-          {
-            "type": "named_pattern_reference",
-            "named": true
-          },
-          {
-            "type": "node_pattern",
-            "named": true
-          },
-          {
-            "type": "not_followed_by",
-            "named": true
-          },
-          {
-            "type": "not_preceded_by",
-            "named": true
-          },
-          {
-            "type": "parenthesized_pattern",
-            "named": true
-          },
-          {
-            "type": "pattern_reference",
-            "named": true
-          },
-          {
-            "type": "pattern_sequence",
-            "named": true
-          },
-          {
-            "type": "preceded_by",
-            "named": true
-          },
-          {
-            "type": "quantified_pattern",
-            "named": true
-          },
-          {
-            "type": "same_as",
-            "named": true
-          },
-          {
-            "type": "sentence_end",
-            "named": true
-          },
-          {
-            "type": "sentence_start",
+            "type": "_pattern",
             "named": true
           }
         ]
@@ -2131,75 +1922,7 @@
         "required": true,
         "types": [
           {
-            "type": "alternation",
-            "named": true
-          },
-          {
-            "type": "any_order",
-            "named": true
-          },
-          {
-            "type": "bare_element",
-            "named": true
-          },
-          {
-            "type": "followed_by",
-            "named": true
-          },
-          {
-            "type": "intersection",
-            "named": true
-          },
-          {
-            "type": "named_group",
-            "named": true
-          },
-          {
-            "type": "named_pattern_reference",
-            "named": true
-          },
-          {
-            "type": "node_pattern",
-            "named": true
-          },
-          {
-            "type": "not_followed_by",
-            "named": true
-          },
-          {
-            "type": "not_preceded_by",
-            "named": true
-          },
-          {
-            "type": "parenthesized_pattern",
-            "named": true
-          },
-          {
-            "type": "pattern_reference",
-            "named": true
-          },
-          {
-            "type": "pattern_sequence",
-            "named": true
-          },
-          {
-            "type": "preceded_by",
-            "named": true
-          },
-          {
-            "type": "quantified_pattern",
-            "named": true
-          },
-          {
-            "type": "same_as",
-            "named": true
-          },
-          {
-            "type": "sentence_end",
-            "named": true
-          },
-          {
-            "type": "sentence_start",
+            "type": "_pattern",
             "named": true
           }
         ]
@@ -2257,75 +1980,7 @@
       "required": true,
       "types": [
         {
-          "type": "alternation",
-          "named": true
-        },
-        {
-          "type": "any_order",
-          "named": true
-        },
-        {
-          "type": "bare_element",
-          "named": true
-        },
-        {
-          "type": "followed_by",
-          "named": true
-        },
-        {
-          "type": "intersection",
-          "named": true
-        },
-        {
-          "type": "named_group",
-          "named": true
-        },
-        {
-          "type": "named_pattern_reference",
-          "named": true
-        },
-        {
-          "type": "node_pattern",
-          "named": true
-        },
-        {
-          "type": "not_followed_by",
-          "named": true
-        },
-        {
-          "type": "not_preceded_by",
-          "named": true
-        },
-        {
-          "type": "parenthesized_pattern",
-          "named": true
-        },
-        {
-          "type": "pattern_reference",
-          "named": true
-        },
-        {
-          "type": "pattern_sequence",
-          "named": true
-        },
-        {
-          "type": "preceded_by",
-          "named": true
-        },
-        {
-          "type": "quantified_pattern",
-          "named": true
-        },
-        {
-          "type": "same_as",
-          "named": true
-        },
-        {
-          "type": "sentence_end",
-          "named": true
-        },
-        {
-          "type": "sentence_start",
+          "type": "_pattern",
           "named": true
         }
       ]
@@ -2340,27 +1995,7 @@
       "required": true,
       "types": [
         {
-          "type": "attribute",
-          "named": true
-        },
-        {
-          "type": "attribute_conjunction",
-          "named": true
-        },
-        {
-          "type": "parenthesized_test",
-          "named": true
-        },
-        {
-          "type": "test_disjunction",
-          "named": true
-        },
-        {
-          "type": "test_negation",
-          "named": true
-        },
-        {
-          "type": "test_reference",
+          "type": "_test",
           "named": true
         }
       ]
@@ -2551,75 +2186,7 @@
         "required": true,
         "types": [
           {
-            "type": "alternation",
-            "named": true
-          },
-          {
-            "type": "any_order",
-            "named": true
-          },
-          {
-            "type": "bare_element",
-            "named": true
-          },
-          {
-            "type": "followed_by",
-            "named": true
-          },
-          {
-            "type": "intersection",
-            "named": true
-          },
-          {
-            "type": "named_group",
-            "named": true
-          },
-          {
-            "type": "named_pattern_reference",
-            "named": true
-          },
-          {
-            "type": "node_pattern",
-            "named": true
-          },
-          {
-            "type": "not_followed_by",
-            "named": true
-          },
-          {
-            "type": "not_preceded_by",
-            "named": true
-          },
-          {
-            "type": "parenthesized_pattern",
-            "named": true
-          },
-          {
-            "type": "pattern_reference",
-            "named": true
-          },
-          {
-            "type": "pattern_sequence",
-            "named": true
-          },
-          {
-            "type": "preceded_by",
-            "named": true
-          },
-          {
-            "type": "quantified_pattern",
-            "named": true
-          },
-          {
-            "type": "same_as",
-            "named": true
-          },
-          {
-            "type": "sentence_end",
-            "named": true
-          },
-          {
-            "type": "sentence_start",
+            "type": "_pattern",
             "named": true
           }
         ]
@@ -2669,72 +2236,73 @@
   {
     "type": "pattern_sequence",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "any_order",
-          "named": true
-        },
-        {
-          "type": "bare_element",
-          "named": true
-        },
-        {
-          "type": "followed_by",
-          "named": true
-        },
-        {
-          "type": "named_group",
-          "named": true
-        },
-        {
-          "type": "named_pattern_reference",
-          "named": true
-        },
-        {
-          "type": "node_pattern",
-          "named": true
-        },
-        {
-          "type": "not_followed_by",
-          "named": true
-        },
-        {
-          "type": "not_preceded_by",
-          "named": true
-        },
-        {
-          "type": "parenthesized_pattern",
-          "named": true
-        },
-        {
-          "type": "pattern_reference",
-          "named": true
-        },
-        {
-          "type": "preceded_by",
-          "named": true
-        },
-        {
-          "type": "quantified_pattern",
-          "named": true
-        },
-        {
-          "type": "same_as",
-          "named": true
-        },
-        {
-          "type": "sentence_end",
-          "named": true
-        },
-        {
-          "type": "sentence_start",
-          "named": true
-        }
-      ]
+    "fields": {
+      "item": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "any_order",
+            "named": true
+          },
+          {
+            "type": "bare_element",
+            "named": true
+          },
+          {
+            "type": "followed_by",
+            "named": true
+          },
+          {
+            "type": "named_group",
+            "named": true
+          },
+          {
+            "type": "named_pattern_reference",
+            "named": true
+          },
+          {
+            "type": "node_pattern",
+            "named": true
+          },
+          {
+            "type": "not_followed_by",
+            "named": true
+          },
+          {
+            "type": "not_preceded_by",
+            "named": true
+          },
+          {
+            "type": "parenthesized_pattern",
+            "named": true
+          },
+          {
+            "type": "pattern_reference",
+            "named": true
+          },
+          {
+            "type": "preceded_by",
+            "named": true
+          },
+          {
+            "type": "quantified_pattern",
+            "named": true
+          },
+          {
+            "type": "same_as",
+            "named": true
+          },
+          {
+            "type": "sentence_end",
+            "named": true
+          },
+          {
+            "type": "sentence_start",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -3002,75 +2570,7 @@
         "required": true,
         "types": [
           {
-            "type": "alternation",
-            "named": true
-          },
-          {
-            "type": "any_order",
-            "named": true
-          },
-          {
-            "type": "bare_element",
-            "named": true
-          },
-          {
-            "type": "followed_by",
-            "named": true
-          },
-          {
-            "type": "intersection",
-            "named": true
-          },
-          {
-            "type": "named_group",
-            "named": true
-          },
-          {
-            "type": "named_pattern_reference",
-            "named": true
-          },
-          {
-            "type": "node_pattern",
-            "named": true
-          },
-          {
-            "type": "not_followed_by",
-            "named": true
-          },
-          {
-            "type": "not_preceded_by",
-            "named": true
-          },
-          {
-            "type": "parenthesized_pattern",
-            "named": true
-          },
-          {
-            "type": "pattern_reference",
-            "named": true
-          },
-          {
-            "type": "pattern_sequence",
-            "named": true
-          },
-          {
-            "type": "preceded_by",
-            "named": true
-          },
-          {
-            "type": "quantified_pattern",
-            "named": true
-          },
-          {
-            "type": "same_as",
-            "named": true
-          },
-          {
-            "type": "sentence_end",
-            "named": true
-          },
-          {
-            "type": "sentence_start",
+            "type": "_pattern",
             "named": true
           }
         ]
@@ -3116,72 +2616,79 @@
   {
     "type": "quantified_pattern",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "any_order",
-          "named": true
-        },
-        {
-          "type": "bare_element",
-          "named": true
-        },
-        {
-          "type": "followed_by",
-          "named": true
-        },
-        {
-          "type": "named_group",
-          "named": true
-        },
-        {
-          "type": "named_pattern_reference",
-          "named": true
-        },
-        {
-          "type": "node_pattern",
-          "named": true
-        },
-        {
-          "type": "not_followed_by",
-          "named": true
-        },
-        {
-          "type": "not_preceded_by",
-          "named": true
-        },
-        {
-          "type": "parenthesized_pattern",
-          "named": true
-        },
-        {
-          "type": "pattern_reference",
-          "named": true
-        },
-        {
-          "type": "preceded_by",
-          "named": true
-        },
-        {
-          "type": "quantifier",
-          "named": true
-        },
-        {
-          "type": "same_as",
-          "named": true
-        },
-        {
-          "type": "sentence_end",
-          "named": true
-        },
-        {
-          "type": "sentence_start",
-          "named": true
-        }
-      ]
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "any_order",
+            "named": true
+          },
+          {
+            "type": "bare_element",
+            "named": true
+          },
+          {
+            "type": "followed_by",
+            "named": true
+          },
+          {
+            "type": "named_group",
+            "named": true
+          },
+          {
+            "type": "named_pattern_reference",
+            "named": true
+          },
+          {
+            "type": "node_pattern",
+            "named": true
+          },
+          {
+            "type": "not_followed_by",
+            "named": true
+          },
+          {
+            "type": "not_preceded_by",
+            "named": true
+          },
+          {
+            "type": "parenthesized_pattern",
+            "named": true
+          },
+          {
+            "type": "pattern_reference",
+            "named": true
+          },
+          {
+            "type": "preceded_by",
+            "named": true
+          },
+          {
+            "type": "same_as",
+            "named": true
+          },
+          {
+            "type": "sentence_end",
+            "named": true
+          },
+          {
+            "type": "sentence_start",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "quantifier",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -3229,6 +2736,11 @@
   },
   {
     "type": "reduction_operator",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "regex",
     "named": true,
     "fields": {}
   },
@@ -3932,24 +3444,25 @@
   {
     "type": "span_value_set",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "metadata_number",
-          "named": true
-        },
-        {
-          "type": "metadata_string",
-          "named": true
-        }
-      ]
+    "fields": {
+      "member": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "metadata_number",
+            "named": true
+          },
+          {
+            "type": "metadata_string",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -3966,27 +3479,7 @@
         "required": true,
         "types": [
           {
-            "type": "attribute",
-            "named": true
-          },
-          {
-            "type": "attribute_conjunction",
-            "named": true
-          },
-          {
-            "type": "parenthesized_test",
-            "named": true
-          },
-          {
-            "type": "test_disjunction",
-            "named": true
-          },
-          {
-            "type": "test_negation",
-            "named": true
-          },
-          {
-            "type": "test_reference",
+            "type": "_test",
             "named": true
           }
         ]
@@ -4016,32 +3509,33 @@
   {
     "type": "test_disjunction",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "attribute",
-          "named": true
-        },
-        {
-          "type": "attribute_conjunction",
-          "named": true
-        },
-        {
-          "type": "parenthesized_test",
-          "named": true
-        },
-        {
-          "type": "test_negation",
-          "named": true
-        },
-        {
-          "type": "test_reference",
-          "named": true
-        }
-      ]
+    "fields": {
+      "alternative": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "attribute",
+            "named": true
+          },
+          {
+            "type": "attribute_conjunction",
+            "named": true
+          },
+          {
+            "type": "parenthesized_test",
+            "named": true
+          },
+          {
+            "type": "test_negation",
+            "named": true
+          },
+          {
+            "type": "test_reference",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -4158,31 +3652,33 @@
   {
     "type": "value",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "regex",
-          "named": true
-        }
-      ]
+    "fields": {
+      "regex": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "regex",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
     "type": "value_set",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "value",
-          "named": true
-        }
-      ]
+    "fields": {
+      "member": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "value",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -4410,6 +3906,10 @@
   },
   {
     "type": ".",
+    "named": false
+  },
+  {
+    "type": "/",
     "named": false
   },
   {
@@ -4740,10 +4240,6 @@
   {
     "type": "preceded_by",
     "named": false
-  },
-  {
-    "type": "regex",
-    "named": true
   },
   {
     "type": "relation",

@@ -14,17 +14,17 @@ chain := (?<a> x) (?<b> y) (?<c> z) where $a -[acl]-> $b, $b -[nmod]-> $c.
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern
           (attribute
             attribute: (attribute_key)
             operator: (attribute_operator)
             value: (value))))
-      (quantified_pattern
-        (node_pattern)
-        (quantifier))
-      (named_group
+      item: (quantified_pattern
+        body: (node_pattern)
+        operator: (quantifier))
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern
           (attribute
@@ -43,13 +43,13 @@ chain := (?<a> x) (?<b> y) (?<c> z) where $a -[acl]-> $b, $b -[nmod]-> $c.
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element)))
     where: (where_clause
@@ -71,10 +71,10 @@ chain := (?<a> x) (?<b> y) (?<c> z) where $a -[acl]-> $b, $b -[nmod]-> $c.
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element)))
     where: (where_clause
@@ -88,13 +88,13 @@ chain := (?<a> x) (?<b> y) (?<c> z) where $a -[acl]-> $b, $b -[nmod]-> $c.
   (pattern_definition
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element)))
     where: (where_clause
@@ -213,11 +213,11 @@ pattern no_pron := (?<v> [upos=VERB]) where not $v -[obj|obj:*]-> [upos=PRON].
             name: (identifier)))
         dependent: (node_pattern
           (test_disjunction
-            (attribute
+            alternative: (attribute
               attribute: (attribute_key)
               operator: (attribute_operator)
               value: (value))
-            (attribute
+            alternative: (attribute
               attribute: (attribute_key)
               operator: (attribute_operator)
               value: (value)))))))
@@ -266,12 +266,12 @@ pattern literal := [text=not] [text=_].
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value)))
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
@@ -314,16 +314,16 @@ pattern mixed := (?<v> a) (?<s> b) where $v -[@SUBJ|expl|obl:*]-> $s.
   (set_definition
     name: (identifier)
     members: (value_set
-      (value)
-      (value)))
+      member: (value)
+      member: (value)))
   (pattern_definition
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element)))
     where: (where_clause
@@ -339,10 +339,10 @@ pattern mixed := (?<v> a) (?<s> b) where $v -[@SUBJ|expl|obl:*]-> $s.
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element)))
     where: (where_clause
@@ -358,10 +358,10 @@ pattern mixed := (?<v> a) (?<s> b) where $v -[@SUBJ|expl|obl:*]-> $s.
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element)))
     where: (where_clause
@@ -389,10 +389,10 @@ pattern any := (?<h> a) (?<d> b) where $h -[*]-> $d.
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element)))
     where: (where_clause
@@ -419,10 +419,10 @@ pattern both := (?<v> a) (?<n> b) where $v -[obl|obl:*]-> $n.
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element)))
     where: (where_clause
@@ -437,10 +437,10 @@ pattern both := (?<v> a) (?<n> b) where $v -[obl|obl:*]-> $n.
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element)))
     where: (where_clause
@@ -455,10 +455,10 @@ pattern both := (?<v> a) (?<n> b) where $v -[obl|obl:*]-> $n.
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element)))
     where: (where_clause
@@ -576,20 +576,20 @@ pattern private_argument := (?<first> [upos=VERB]) (?<second> [upos=VERB])
   (set_definition
     name: (identifier)
     members: (value_set
-      (value)
-      (value)))
+      member: (value)
+      member: (value)))
   (pattern_definition
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern
           (attribute
             attribute: (attribute_key)
             operator: (attribute_operator)
             value: (value))))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern
           (attribute
@@ -671,10 +671,10 @@ pattern negative_endpoints := (?<left> []) (?<right> [])
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern)))
     where: (where_clause
@@ -726,10 +726,10 @@ pattern absent := (?<h> a) (?<d> b) where not $h -[obj]-> $d.
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (bare_element)))
     where: (where_clause
@@ -915,7 +915,7 @@ p := (?<d> []) (?<h> []) where $h -[comp:aux@pass]-> $d, $h -[enhanced @PASS|*@!
   (set_definition
     name: (identifier)
     members: (value_set
-      (value)))
+      member: (value)))
   (key_entry
     key: (identifier)
     value: (key_projection_list
@@ -932,10 +932,10 @@ p := (?<d> []) (?<h> []) where $h -[comp:aux@pass]-> $d, $h -[enhanced @PASS|*@!
   (pattern_definition
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern)))
     where: (where_clause
@@ -1017,10 +1017,10 @@ p := (?<v> []) (?<o> []) where not (?<e> []) -[enhanced obj]-> $o,
   (pattern_definition
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern)))
     where: (where_clause

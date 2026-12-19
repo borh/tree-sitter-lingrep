@@ -11,12 +11,12 @@ pattern p := a b & c d.
     kind: (definition_kind)
     name: (identifier)
     pattern: (intersection
-      (pattern_sequence
-        (bare_element)
-        (bare_element))
-      (pattern_sequence
-        (bare_element)
-        (bare_element)))))
+      operand: (pattern_sequence
+        item: (bare_element)
+        item: (bare_element))
+      operand: (pattern_sequence
+        item: (bare_element)
+        item: (bare_element)))))
 
 ================================================================================
 intersection binds tighter than alternation
@@ -31,12 +31,12 @@ pattern p := a & b | c & d.
     kind: (definition_kind)
     name: (identifier)
     pattern: (alternation
-      (intersection
-        (bare_element)
-        (bare_element))
-      (intersection
-        (bare_element)
-        (bare_element)))))
+      alternative: (intersection
+        operand: (bare_element)
+        operand: (bare_element))
+      alternative: (intersection
+        operand: (bare_element)
+        operand: (bare_element)))))
 
 ================================================================================
 a chain of intersections is one n-ary node
@@ -51,9 +51,9 @@ pattern p := a & b & c.
     kind: (definition_kind)
     name: (identifier)
     pattern: (intersection
-      (bare_element)
-      (bare_element)
-      (bare_element))))
+      operand: (bare_element)
+      operand: (bare_element)
+      operand: (bare_element))))
 
 ================================================================================
 parentheses put an intersection inside a sequence
@@ -68,11 +68,11 @@ pattern p := (a & b) c.
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (parenthesized_pattern
+      item: (parenthesized_pattern
         (intersection
-          (bare_element)
-          (bare_element)))
-      (bare_element))))
+          operand: (bare_element)
+          operand: (bare_element)))
+      item: (bare_element))))
 
 ================================================================================
 attribute conjunction is not intersection
@@ -87,17 +87,17 @@ pattern p := [upos=VERB & unidic.cform=A] & [upos=AUX].
     kind: (definition_kind)
     name: (identifier)
     pattern: (intersection
-      (node_pattern
+      operand: (node_pattern
         (attribute_conjunction
-          (attribute
+          operand: (attribute
             attribute: (attribute_key)
             operator: (attribute_operator)
             value: (value))
-          (attribute
+          operand: (attribute
             attribute: (attribute_key)
             operator: (attribute_operator)
             value: (value))))
-      (node_pattern
+      operand: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
@@ -116,18 +116,18 @@ pattern p := ( @gap* @edge @gap* ) & []{1,8}.
     kind: (definition_kind)
     name: (identifier)
     pattern: (intersection
-      (parenthesized_pattern
+      operand: (parenthesized_pattern
         (pattern_sequence
-          (quantified_pattern
-            (pattern_reference
+          item: (quantified_pattern
+            body: (pattern_reference
               name: (identifier))
-            (quantifier))
-          (pattern_reference
+            operator: (quantifier))
+          item: (pattern_reference
             name: (identifier))
-          (quantified_pattern
-            (pattern_reference
+          item: (quantified_pattern
+            body: (pattern_reference
               name: (identifier))
-            (quantifier))))
-      (quantified_pattern
-        (node_pattern)
-        (quantifier)))))
+            operator: (quantifier))))
+      operand: (quantified_pattern
+        body: (node_pattern)
+        operator: (quantifier)))))

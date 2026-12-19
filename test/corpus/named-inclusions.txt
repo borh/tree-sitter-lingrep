@@ -36,11 +36,11 @@ p := @F::left [] @F::right.
   (pattern_definition
     name: (identifier)
     pattern: (pattern_sequence
-      (named_pattern_reference
+      item: (named_pattern_reference
         name: (identifier)
         instance: (identifier))
-      (node_pattern)
-      (named_pattern_reference
+      item: (node_pattern)
+      item: (named_pattern_reference
         name: (identifier)
         instance: (identifier)))))
 
@@ -56,29 +56,29 @@ equal_words := @F::left [] same_as($left::x).
 
 (source_file
   (pattern_definition
-    (definition_kind)
-    (identifier)
-    (named_group
-      (identifier)
-      (node_pattern)))
+    kind: (definition_kind)
+    name: (identifier)
+    pattern: (named_group
+      name: (identifier)
+      pattern: (node_pattern)))
   (pattern_definition
-    (identifier)
-    (pattern_sequence
-      (pattern_reference
-        (identifier))
-      (bare_element)
-      (bare_element)))
+    name: (identifier)
+    pattern: (pattern_sequence
+      item: (pattern_reference
+        name: (identifier))
+      item: (bare_element)
+      item: (bare_element)))
   (pattern_definition
-    (identifier)
-    (pattern_sequence
-      (named_pattern_reference
-        (identifier)
-        (identifier))
-      (node_pattern)
-      (same_as
-        (capture_reference
-          (identifier)
-          (identifier))))))
+    name: (identifier)
+    pattern: (pattern_sequence
+      item: (named_pattern_reference
+        name: (identifier)
+        instance: (identifier))
+      item: (node_pattern)
+      item: (same_as
+        capture: (capture_reference
+          instance: (identifier)
+          name: (identifier))))))
 
 ==================
 A presence tag may name an instance capture

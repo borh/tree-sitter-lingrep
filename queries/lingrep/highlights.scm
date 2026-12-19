@@ -133,11 +133,7 @@
 
 (attribute attribute: (attribute_key) @property)
 (attribute operator: _ @operator)
-; A regex value is a `value` node with a `regex` child of the same span; the
-; predicate leaves that span to the `regex` rule alone.
-((value) @string
- (#not-match? @string "^/.*/$"))
-(attribute values: (value_set) @string)
+(value !regex) @string
 (literal_parameter) @variable.parameter
 (value_variable) @variable
 

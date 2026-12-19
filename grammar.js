@@ -18,14 +18,15 @@ const SUBTYPED_RELATION = String.raw`${RELATION_BASE}(?::\*|(?::[\p{Ll}\p{Lo}\p{
 
 export default grammar({
   name: 'lingrep',
-  start: $ => $.source_file,
+  word: $ => $.identifier,
+  supertypes: $ => [$._pattern, $._test, $._metadata_value],
+  // Only the next token distinguishes a literal "any" from a set intersection.
+  conflicts: $ => [[$._has_operator, $._has_any_operator]],
 
   extras: $ => [
     /[\s\f\uFEFF\u2060\u200B]/,
     $.comment,
   ],
-
-
 
   rules: {
     // Placement and uniqueness are enforced in the lowerer so a misplaced
@@ -161,7 +162,7 @@ export default grammar({
       optional(field('members', $.metadata_value_set))
     ),
 
-    metadata_value_set: $ => seq('in', '{', commaSep1($.metadata_string), '}'),
+    metadata_value_set: $ => seq('in', '{', commaSep1(field('member', $.metadata_string)), '}'),
 
     metadata_entry: $ => seq(
       field('key', $._metadata_key),
@@ -226,7 +227,7 @@ export default grammar({
       field('value', choice($.metadata_string, $.labels_name_list, $.value_set))
     ),
 
-    labels_name_list: $ => seq('[', commaSep1($.metadata_string), ']'),
+    labels_name_list: $ => seq('[', commaSep1(field('member', $.metadata_string)), ']'),
 
     analyzer_map: $ => seq(
       '{',
@@ -394,7 +395,7 @@ export default grammar({
     ),
 
     _declared_value_set: $ => seq(
-      '{', commaSep1(choice($.value, alias(new RegExp(RELATION_FAMILY), $.value))), '}'
+      '{', commaSep1(field('member', choice($.value, alias(new RegExp(RELATION_FAMILY), $.value)))), '}'
     ),
 
     // Spelled like `pattern_reference` but a distinct node: the operand of
@@ -446,26 +447,19 @@ export default grammar({
       field('key', $.identifier),
       choice(
         seq(
-          field('operator', alias($._group_scalar_operator, $.group_operator)),
+          field('operator', alias($._exact_operator, $.group_operator)),
           field('value', $.metadata_string)
         ),
         seq(
-          field('operator', alias($._group_set_operator, $.group_operator)),
+          field('operator', alias($._set_attribute_operator, $.group_operator)),
           '{', commaSep1(field('value', $.metadata_string)), '}'
         )
       )
     ),
 
-    _group_scalar_operator: $ => choice('=', '!='),
-
-    _group_set_operator: $ => choice('in', seq('not', 'in')),
-
     _pattern: $ => choice($.alternation, $._intersection_or_below),
 
-    alternation: $ => prec.left(1, seq(
-      $._intersection_or_below,
-      repeat1(seq('|', $._intersection_or_below))
-    )),
+    alternation: $ => prec.left(1, chain('alternative', $._intersection_or_below, '|')),
 
     _intersection_or_below: $ => choice($.intersection, $._sequence_or_term),
 
@@ -477,23 +471,20 @@ export default grammar({
     // operators that share a spelling, and nothing has to disambiguate them:
     // attribute conjunction is only reachable inside `[…]`, which has closed
     // by the time an expression-level `&` can appear.
-    intersection: $ => prec.left(2, seq(
-      $._sequence_or_term,
-      repeat1(seq('&', $._sequence_or_term))
-    )),
+    intersection: $ => prec.left(2, chain('operand', $._sequence_or_term, '&')),
 
     _sequence_or_term: $ => choice($.pattern_sequence, $._term),
 
     pattern_sequence: $ => prec.left(3, seq(
-      $._term,
-      repeat1($._term)
+      field('item', $._term),
+      repeat1(field('item', $._term))
     )),
 
     _term: $ => choice($.quantified_pattern, $._primary),
 
     quantified_pattern: $ => prec.right(4, seq(
-      $._primary,
-      $.quantifier
+      field('body', $._primary),
+      field('operator', $.quantifier)
     )),
 
     // An empty bracket pair is the any-token predicate (`[]`); the runtime
@@ -504,17 +495,11 @@ export default grammar({
     // quantification → sequence → `&` → `|`.
     _test: $ => choice($.test_disjunction, $._conjunction_or_below),
 
-    test_disjunction: $ => prec.left(1, seq(
-      $._conjunction_or_below,
-      repeat1(seq('|', $._conjunction_or_below))
-    )),
+    test_disjunction: $ => prec.left(1, chain('alternative', $._conjunction_or_below, '|')),
 
     _conjunction_or_below: $ => choice($.attribute_conjunction, $._test_primary),
 
-    attribute_conjunction: $ => prec.left(2, seq(
-      $._test_primary,
-      repeat1(seq('&', $._test_primary))
-    )),
+    attribute_conjunction: $ => prec.left(2, chain('operand', $._test_primary, '&')),
 
     _test_primary: $ => choice(
       $.attribute,
@@ -541,20 +526,23 @@ export default grammar({
         ...operand
       );
       return choice(
-        form($._scalar_attribute_operator, field('value', choice($.value, $.literal_parameter, $.value_variable))),
+        form($._exact_operator, field('value', choice($.value, $.literal_parameter, $.value_variable))),
+        form($._search_operator, field('value', choice(alias($._search_value, $.value), $.literal_parameter, $.value_variable))),
         form($._set_attribute_operator, setOperand($)),
         form(
           $._near_attribute_operator,
           field('value', $.value), '>=', field('threshold', $.similarity_threshold)
         ),
-        form($._has_operator, field('value', $.value)),
+        form($._has_operator, field('value', choice($.value, alias('any', $.value)))),
         form($._has_any_operator, setOperand($))
       );
     },
 
     // `=`/`!=` are exact (literal operands only, enforced downstream);
     // `~`/`!~` are search (literal substring containment, or regex search).
-    _scalar_attribute_operator: $ => choice('=', '!=', '~', '!~'),
+    _exact_operator: _ => choice('=', '!='),
+    _search_operator: _ => choice('~', '!~'),
+    _scalar_attribute_operator: $ => choice($._exact_operator, $._search_operator),
 
     _set_attribute_operator: $ => choice('in', seq('not', 'in')),
 
@@ -571,7 +559,7 @@ export default grammar({
 
     _has_any_operator: $ => choice(seq('has', 'any'), seq('not', 'has', 'any')),
 
-    value_set: $ => seq('{', commaSep1($.value), '}'),
+    value_set: $ => seq('{', commaSep1(field('member', $.value)), '}'),
 
     // One token, so no white space or comment can sit inside a key. Three
     // disjoint namespaces: the six portable keys, `feat.Name` or
@@ -589,8 +577,13 @@ export default grammar({
     // identifier characters, so an identifier token never wins here —
     // `[text=foo]` parses as `(value)` with an anonymous token. Add the
     // branch only together with a narrower catch-all.
+    _search_value: $ => choice(
+      field('regex', $.regex),
+      /[^\/\]()\s&;,.{}][^\]()\s&;,.{}]*/
+    ),
+
     value: $ => choice(
-      $.regex,
+      field('regex', $.regex),
       // Allow non-special characters; sets reserve comma/braces. `)` and `.`
       // are excluded because an attribute can sit directly inside
       // `parenthesized_test` or a bare `test_definition` body, immediately
@@ -608,16 +601,13 @@ export default grammar({
       // like `/x/` loses to the catch-all (same length) and parses as an
       // anonymous value token, while `/a b/` wins only because the space
       // stops the catch-all. That made regex nodes content-dependent.
-      return token(prec(1, seq(
-        '/',
-        repeat(choice(
-          seq(escapeChar, /./),  // escaped character
-          /[^\/\\]/              // anything but a slash or backslash
-        )),
-        '/'
-      )));
+      // If the closing slash is missing, recover before the bracket so the
+      // next declaration keeps its own name and expression.
+      return choice(
+        token(prec(1, seq('/', repeat(choice(seq(escapeChar, /[^\r\n]/), /[^\/\\\r\n]/)), '/'))),
+        seq(token(/\/[^\/\r\n\]]*/), token.immediate('/'))
+      );
     },
-
 
     named_group: $ => choice(
       seq('(?<', field('name', $.identifier), '>', field('pattern', $._pattern), ')'),
@@ -701,11 +691,9 @@ export default grammar({
 
     attribute_comparison: $ => seq(
       field('left', $.capture_attribute),
-      field('operator', alias($._comparison_operator, $.attribute_operator)),
+      field('operator', alias($._exact_operator, $.attribute_operator)),
       field('right', $.capture_attribute)
     ),
-
-    _comparison_operator: _ => choice('=', '!='),
 
     capture_attribute: $ => seq(
       field('capture', $.capture_reference), '.', field('attribute', $.attribute_key)
@@ -795,7 +783,7 @@ export default grammar({
       )
     ),
 
-    span_value_set: $ => seq('{', commaSep1($._annotation_value), '}'),
+    span_value_set: $ => seq('{', commaSep1(field('member', $._annotation_value)), '}'),
 
     // `$a < $b < $c` requires each named node to precede the next in
     // sentence order.
@@ -936,41 +924,23 @@ export default grammar({
     ),
 
     identifier: $ => /[a-zA-Z_\u4E00-\u9FFF\u3040-\u309F\u30A0-\u30FF][\w\u4E00-\u9FFF\u3040-\u309F\u30A0-\u30FF]*/,
-    
-    comment: $ => /#.*/
+
+    comment: _ => /#[^\r\n]*/
   }
 });
 
-// A regex source for `[a-z][a-z0-9]*` minus the listed words, built from
-// their trie: at each prefix, either end (unless the prefix is a listed word),
-// continue with a character that leaves the trie, or descend into it.
-function lowercaseNameExcept(words) {
-  const trie = new Map();
-  for (const word of words) {
-    let node = trie;
-    for (const character of word) {
-      if (!node.has(character)) node.set(character, new Map());
-      node = node.get(character);
-    }
-    node.set('', null);
+// Match a namespace by its first departure from the excluded prefixes.
+// A shorter prefix is legal unless it is itself an excluded word.
+function lowercaseNameExcept(words, first = true) {
+  const alphabet = first ? 'abcdefghijklmnopqrstuvwxyz' : 'abcdefghijklmnopqrstuvwxyz0123456789';
+  const initial = new Set(words.map(word => word[0]).filter(Boolean));
+  const other = [...alphabet].filter(letter => !initial.has(letter)).join('');
+  const branches = ['[' + other + '][a-z0-9]*'];
+  for (const letter of initial) {
+    const tails = words.filter(word => word.startsWith(letter)).map(word => word.slice(1));
+    branches.push(letter + lowercaseNameExcept(tails, false));
   }
-  const range = (first, last) => Array.from(
-    { length: last.charCodeAt(0) - first.charCodeAt(0) + 1 },
-    (_, offset) => String.fromCharCode(first.charCodeAt(0) + offset)
-  );
-  const lower = range('a', 'z');
-  const tail = [...lower, ...range('0', '9')];
-  const walk = (node, alphabet, isRoot) => {
-    const children = [...node.keys()].filter((key) => key !== '');
-    const leaving = alphabet.filter((character) => !children.includes(character));
-    const branches = [
-      ...(leaving.length ? [`[${leaving.join('')}][a-z0-9]*`] : []),
-      ...children.map((character) => character + walk(node.get(character), tail, false)),
-    ];
-    const group = `(?:${branches.join('|')})`;
-    return isRoot || node.has('') ? group : `${group}?`;
-  };
-  return walk(trie, lower, true);
+  return '(?:' + branches.join('|') + ')' + (first || words.includes('') ? '' : '?');
 }
 
 function attributeKeyToken(extraExcludedNamespaces) {
@@ -986,6 +956,11 @@ function attributeKeyToken(extraExcludedNamespaces) {
 
 function keywordOrIdentifier($, keywords) {
   return choice($.identifier, ...keywords.map((word) => alias(word, $.identifier)));
+}
+
+function chain(name, rule, separator) {
+  const item = field(name, rule);
+  return seq(item, repeat1(seq(separator, item)));
 }
 
 function commaSep1(rule) {

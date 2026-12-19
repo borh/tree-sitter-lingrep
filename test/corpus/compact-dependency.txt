@@ -156,8 +156,8 @@ plain := [] -[family]-> _.
   (set_definition
     name: (identifier)
     members: (value_set
-      (value)
-      (value)))
+      member: (value)
+      member: (value)))
   (pattern_definition
     name: (identifier)
     pattern: (node_pattern)

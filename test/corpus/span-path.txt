@@ -9,10 +9,10 @@ q := (?<word> []+) where span(sudachi.c, $word.whole).
   (pattern_definition
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern)))
     where: (where_clause
@@ -40,8 +40,8 @@ q := (?<word> []+) where span(sudachi.c, $word.whole).
     pattern: (named_group
       name: (identifier)
       pattern: (quantified_pattern
-        (node_pattern)
-        (quantifier)))
+        body: (node_pattern)
+        operator: (quantifier)))
     where: (where_clause
       constraint: (span_constraint
         layer: (span_layer_name
@@ -63,13 +63,13 @@ missing := (?<p> []) where not relation(pas, $p.head -["ガ"]-> _).
   (pattern_definition
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern))
-      (quantified_pattern
-        (node_pattern)
-        (quantifier))
-      (named_group
+      item: (quantified_pattern
+        body: (node_pattern)
+        operator: (quantifier))
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern)))
     where: (where_clause
@@ -126,15 +126,15 @@ pair := a:[] b:[] where span(phrase, $a.head[feature in @ROLE & feature !~ /\Aco
   (set_definition
     name: (identifier)
     members: (value_set
-      (value)
-      (value)))
+      member: (value)
+      member: (value)))
   (pattern_definition
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern)))
     where: (where_clause
@@ -173,5 +173,5 @@ pair := a:[] b:[] where span(phrase, $a.head[feature in @ROLE & feature !~ /\Aco
                 (identifier))
               operator: (attribute_operator)
               values: (span_value_set
-                (identifier)
-                (metadata_string)))))))))
+                member: (identifier)
+                member: (metadata_string)))))))))

@@ -12,11 +12,11 @@ chunk := []+ measure count(match.words[@kanji]) as $n.
   (pattern_definition
     name: (identifier)
     pattern: (pattern_sequence
-      (sentence_start)
-      (quantified_pattern
-        (node_pattern)
-        (quantifier))
-      (sentence_end))
+      item: (sentence_start)
+      item: (quantified_pattern
+        body: (node_pattern)
+        operator: (quantifier))
+      item: (sentence_end))
     measure: (measure_clause
       (named_measure
         value: (reduction
@@ -89,8 +89,8 @@ chunk := []+ measure count(match.words[@kanji]) as $n.
   (pattern_definition
     name: (identifier)
     pattern: (quantified_pattern
-      (node_pattern)
-      (quantifier))
+      body: (node_pattern)
+      operator: (quantifier))
     measure: (measure_clause
       (named_measure
         value: (reduction
@@ -119,15 +119,15 @@ q := [] [text=measure].
   (pattern_definition
     name: (identifier)
     pattern: (pattern_sequence
-      (bare_element)
-      (bare_element)
-      (bare_element)
-      (bare_element)))
+      item: (bare_element)
+      item: (bare_element)
+      item: (bare_element)
+      item: (bare_element)))
   (pattern_definition
     name: (identifier)
     pattern: (pattern_sequence
-      (node_pattern)
-      (node_pattern
+      item: (node_pattern)
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
@@ -195,12 +195,12 @@ related := (?<v> []) | (?<o> []) where $v -[obj]-> $o measure count(match.words[
   (pattern_definition
     name: (identifier)
     pattern: (alternation
-      (node_pattern
+      alternative: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value)))
-      (node_pattern
+      alternative: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
@@ -216,8 +216,8 @@ related := (?<v> []) | (?<o> []) where $v -[obj]-> $o measure count(match.words[
   (pattern_definition
     name: (identifier)
     pattern: (intersection
-      (node_pattern)
-      (node_pattern))
+      operand: (node_pattern)
+      operand: (node_pattern))
     measure: (measure_clause
       (named_measure
         value: (reduction
@@ -229,10 +229,10 @@ related := (?<v> []) | (?<o> []) where $v -[obj]-> $o measure count(match.words[
   (pattern_definition
     name: (identifier)
     pattern: (alternation
-      (node_pattern)
-      (quantified_pattern
-        (node_pattern)
-        (quantifier)))
+      alternative: (node_pattern)
+      alternative: (quantified_pattern
+        body: (node_pattern)
+        operator: (quantifier)))
     measure: (measure_clause
       (named_measure
         value: (reduction
@@ -248,8 +248,8 @@ related := (?<v> []) | (?<o> []) where $v -[obj]-> $o measure count(match.words[
   (pattern_definition
     name: (identifier)
     pattern: (alternation
-      (node_pattern)
-      (node_pattern))
+      alternative: (node_pattern)
+      alternative: (node_pattern))
     measure: (measure_clause
       (named_measure
         value: (capture_depth
@@ -263,10 +263,10 @@ related := (?<v> []) | (?<o> []) where $v -[obj]-> $o measure count(match.words[
   (pattern_definition
     name: (identifier)
     pattern: (alternation
-      (named_group
+      alternative: (named_group
         name: (identifier)
         pattern: (node_pattern))
-      (named_group
+      alternative: (named_group
         name: (identifier)
         pattern: (node_pattern)))
     where: (where_clause

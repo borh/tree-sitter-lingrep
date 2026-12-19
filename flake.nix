@@ -60,7 +60,14 @@
 
           devShells = {
             default = pkgs.mkShell {
-              nativeBuildInputs = development-packages;
+              nativeBuildInputs =
+                development-packages
+                ++ [
+                  pkgs.cargo
+                  pkgs.rustc
+                  pkgs.rustfmt
+                ]
+                ++ pkgs.lib.optional pkgs.stdenv.isLinux pkgs.mold;
               shellHook = ''
                 ${wasmEnvironment}
                 ${config.pre-commit.installationScript}
@@ -89,6 +96,10 @@
           };
           checks =
             let
+              webRuntime = pkgs.fetchurl {
+                url = "https://registry.npmjs.org/web-tree-sitter/-/web-tree-sitter-0.26.11.tgz";
+                hash = "sha512-Q5Dm3YTIXSXuH6FxX6RuzX2Qwpc4DPGiYMU87Wg5Z8OIStiQFiUex4zMDc0vBTw78EphaYJacncJghCHzbZptg==";
+              };
               grammarCheck =
                 name: script:
                 pkgs.runCommand "tree-sitter-lingrep-${name}"
@@ -109,13 +120,20 @@
                   '';
             in
             {
+              rust = pkgs.rustPlatform.buildRustPackage {
+                pname = "tree-sitter-lingrep";
+                version = "0.1.0";
+                src = ./.;
+                cargoLock.lockFile = ./Cargo.lock;
+              };
               generated = grammarCheck "generated" ''
                 cp -r src $TMPDIR/committed-src
                 tree-sitter generate --abi=15
                 diff -r $TMPDIR/committed-src src
               '';
               corpus = grammarCheck "corpus" ''
-                tree-sitter test
+                tree-sitter test --show-fields
+                tree-sitter fuzz --iterations 25 --edits 5
                 node scripts/check-corpus-fields.mjs
               '';
               queries = grammarCheck "queries" ''
@@ -124,7 +142,8 @@
                 done
               '';
               highlights = grammarCheck "highlights" ''
-                node scripts/check-highlights.mjs
+                tar -xzf ${webRuntime}
+                node scripts/check-highlights.mjs "$PWD/package/web-tree-sitter.js"
               '';
             };
 

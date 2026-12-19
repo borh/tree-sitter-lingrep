@@ -17,34 +17,34 @@ pattern literals := [text=followed_by] [lemma=not_preceded_by].
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value)))
-      (sentence_end)))
+      item: (sentence_end)))
   (pattern_definition
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (preceded_by
+      item: (preceded_by
         body: (alternation
-          (parenthesized_pattern
+          alternative: (parenthesized_pattern
             (pattern_sequence
-              (node_pattern
+              item: (node_pattern
                 (attribute
                   attribute: (attribute_key)
                   operator: (attribute_operator)
                   value: (value)))
-              (quantified_pattern
-                (node_pattern
+              item: (quantified_pattern
+                body: (node_pattern
                   (attribute
                     attribute: (attribute_key)
                     operator: (attribute_operator)
                     value: (value)))
-                (quantifier))))
-          (sentence_start)))
-      (node_pattern
+                operator: (quantifier))))
+          alternative: (sentence_start)))
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
@@ -53,13 +53,13 @@ pattern literals := [text=followed_by] [lemma=not_preceded_by].
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (not_preceded_by
+      item: (not_preceded_by
         body: (node_pattern
           (attribute
             attribute: (attribute_key)
             operator: (attribute_operator)
             value: (value))))
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
@@ -68,10 +68,10 @@ pattern literals := [text=followed_by] [lemma=not_preceded_by].
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (followed_by
+      item: (followed_by
         body: (pattern_reference
           name: (identifier)))
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
@@ -80,22 +80,22 @@ pattern literals := [text=followed_by] [lemma=not_preceded_by].
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (not_followed_by
+      item: (not_followed_by
         body: (quantified_pattern
-          (parenthesized_pattern
+          body: (parenthesized_pattern
             (alternation
-              (node_pattern
+              alternative: (node_pattern
                 (attribute
                   attribute: (attribute_key)
                   operator: (attribute_operator)
                   value: (value)))
-              (node_pattern
+              alternative: (node_pattern
                 (attribute
                   attribute: (attribute_key)
                   operator: (attribute_operator)
                   value: (value)))))
-          (quantifier)))
-      (node_pattern
+          operator: (quantifier)))
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
@@ -104,22 +104,22 @@ pattern literals := [text=followed_by] [lemma=not_preceded_by].
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (followed_by
+      item: (followed_by
         body: (pattern_sequence
-          (quantified_pattern
-            (parenthesized_pattern
+          item: (quantified_pattern
+            body: (parenthesized_pattern
               (alternation
-                (node_pattern
+                alternative: (node_pattern
                   (attribute
                     attribute: (attribute_key)
                     operator: (attribute_operator)
                     value: (value)))
-                (pattern_reference
+                alternative: (pattern_reference
                   name: (identifier))))
-            (quantifier))
-          (not_followed_by
+            operator: (quantifier))
+          item: (not_followed_by
             body: (sentence_end))))
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
@@ -128,30 +128,56 @@ pattern literals := [text=followed_by] [lemma=not_preceded_by].
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value)))
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value))))))
 
-================================================================================
-reserved bare construct words
+====================
+Reserved preceded_by
 :error
-:language(lingrep)
-================================================================================
-pattern bad_preceded := preceded_by.
-pattern bad_not_preceded := not_preceded_by.
-pattern bad_followed := followed_by.
-pattern bad_not_followed := not_followed_by.
+====================
+p := preceded_by.
 
---------------------------------------------------------------------------------
+---
 
-(source_file)
+
+
+====================
+Reserved not_preceded_by
+:error
+====================
+p := not_preceded_by.
+
+---
+
+
+
+====================
+Reserved followed_by
+:error
+====================
+p := followed_by.
+
+---
+
+
+
+====================
+Reserved not_followed_by
+:error
+====================
+p := not_followed_by.
+
+---
+
+
 
 ================================================================================
 scoped lookarounds
@@ -167,17 +193,17 @@ pattern first := not_preceded_by([], within=paragraph) [upos=PRON].
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value)))
-      (followed_by
+      item: (followed_by
         body: (pattern_sequence
-          (quantified_pattern
-            (node_pattern)
-            (quantifier))
-          (node_pattern
+          item: (quantified_pattern
+            body: (node_pattern)
+            operator: (quantifier))
+          item: (node_pattern
             (attribute
               attribute: (attribute_key)
               operator: (attribute_operator)
@@ -187,10 +213,10 @@ pattern first := not_preceded_by([], within=paragraph) [upos=PRON].
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (not_preceded_by
+      item: (not_preceded_by
         body: (node_pattern)
         scope: (identifier))
-      (node_pattern
+      item: (node_pattern
         (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
@@ -209,10 +235,10 @@ pattern p := preceded_by([], within=document) [] not_followed_by([], within=para
     kind: (definition_kind)
     name: (identifier)
     pattern: (pattern_sequence
-      (preceded_by
+      item: (preceded_by
         body: (node_pattern)
         scope: (identifier))
-      (node_pattern)
-      (not_followed_by
+      item: (node_pattern)
+      item: (not_followed_by
         body: (node_pattern)
         scope: (identifier)))))

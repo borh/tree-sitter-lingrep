@@ -13,10 +13,10 @@ noun := (?<w> []) where alternate($w, [lemma="北" & juman.posid=6]).
   (pattern_definition
     name: (identifier)
     pattern: (pattern_sequence
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern)))
     where: (where_clause

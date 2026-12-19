@@ -36,8 +36,27 @@ mod tests {
     }
 
     #[test]
-    fn test_grammar_source_exists() {
-        assert!(!GRAMMAR_JSON.is_empty());
-        assert!(!NODE_TYPES.is_empty());
+    fn incomplete_search_recovers_at_the_end_of_the_operand() {
+        let mut parser = tree_sitter::Parser::new();
+        parser.set_language(&LANGUAGE.into()).unwrap();
+        let source = "p := [lemma ~ /broken].\nq := [lemma ~ /fine/].\nr := [].";
+        let tree = parser.parse(source, None).unwrap();
+        let root = tree.root_node();
+        let broken = root.named_child(0).unwrap();
+        assert!(broken.has_error());
+        let end = source.find(']').unwrap();
+        let regex = broken.descendant_for_byte_range(end - 1, end).unwrap();
+        let missing = regex.child(regex.child_count() as u32 - 1).unwrap();
+        assert_eq!(missing.byte_range(), end..end);
+        assert!(missing.is_missing(), "{missing:?}");
+        assert_eq!(missing.kind(), "/");
+        for (index, name) in [(1, "q"), (2, "r")] {
+            let definition = root.named_child(index).unwrap();
+            assert!(!definition.has_error());
+            assert_eq!(
+                &source[definition.child_by_field_name("name").unwrap().byte_range()],
+                name
+            );
+        }
     }
 }

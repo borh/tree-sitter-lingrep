@@ -72,11 +72,11 @@ pattern p := [custom.a=1 | custom.b=2].
     name: (identifier)
     pattern: (node_pattern
       (test_disjunction
-        (attribute
+        alternative: (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value))
-        (attribute
+        alternative: (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value))))))
@@ -95,17 +95,17 @@ pattern p := [custom.a=1 & (custom.b=2 | custom.c=3)].
     name: (identifier)
     pattern: (node_pattern
       (attribute_conjunction
-        (attribute
+        operand: (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value))
-        (parenthesized_test
+        operand: (parenthesized_test
           (test_disjunction
-            (attribute
+            alternative: (attribute
               attribute: (attribute_key)
               operator: (attribute_operator)
               value: (value))
-            (attribute
+            alternative: (attribute
               attribute: (attribute_key)
               operator: (attribute_operator)
               value: (value))))))))
@@ -124,10 +124,10 @@ pattern p := [text!=x & !@t].
     name: (identifier)
     pattern: (node_pattern
       (attribute_conjunction
-        (attribute
+        operand: (attribute
           attribute: (attribute_key)
           operator: (attribute_operator)
           value: (value))
-        (test_negation
+        operand: (test_negation
           (test_reference
             name: (identifier)))))))

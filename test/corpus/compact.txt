@@ -35,12 +35,12 @@ r := a:[] -[obj]-> b:[].
   (pattern_definition
     name: (identifier)
     pattern: (pattern_sequence
-      (not_preceded_by
+      item: (not_preceded_by
         body: (node_pattern))
-      (named_group
+      item: (named_group
         name: (identifier)
         pattern: (node_pattern))
-      (not_followed_by
+      item: (not_followed_by
         body: (node_pattern))))
   (pattern_definition
     name: (identifier)
