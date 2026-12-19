@@ -8152,8 +8152,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '/') ADVANCE(480);
       if (lookahead == '\\') ADVANCE(381);
       if (lookahead != 0 &&
-          lookahead != '\n' &&
-          lookahead != '\r') ADVANCE(250);
+          lookahead != '\n') ADVANCE(250);
       END_STATE();
     case 251:
       if (lookahead == '0') ADVANCE(423);
@@ -8647,8 +8646,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 381:
       if (lookahead != 0 &&
-          lookahead != '\n' &&
-          lookahead != '\r') ADVANCE(250);
+          lookahead != '\n') ADVANCE(250);
       END_STATE();
     case 382:
       if (lookahead != 0 &&
@@ -9121,66 +9119,57 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 454:
       ACCEPT_TOKEN(aux_sym__search_value_token1);
-      ADVANCE_MAP(
-        '/', 480,
-        '\\', 456,
-        ']', 250,
-        '\t', 481,
-        0x0b, 481,
-        '\f', 481,
-        ' ', 481,
-        '&', 481,
-        '(', 481,
-        ')', 481,
-        ',', 481,
-        '.', 481,
-        ';', 481,
-        '{', 481,
-        '}', 481,
-      );
+      if (lookahead == '/') ADVANCE(480);
+      if (lookahead == '\\') ADVANCE(456);
+      if (lookahead == ']') ADVANCE(250);
+      if (lookahead == '\t' ||
+          (0x0b <= lookahead && lookahead <= '\r') ||
+          lookahead == ' ' ||
+          lookahead == '&' ||
+          lookahead == '(' ||
+          lookahead == ')' ||
+          lookahead == ',' ||
+          lookahead == '.' ||
+          lookahead == ';' ||
+          lookahead == '{' ||
+          lookahead == '}') ADVANCE(481);
       if (lookahead != 0 &&
           (lookahead < '\t' || '\r' < lookahead)) ADVANCE(454);
       END_STATE();
     case 455:
       ACCEPT_TOKEN(aux_sym__search_value_token1);
-      ADVANCE_MAP(
-        '/', 480,
-        '\\', 459,
-        '\t', 250,
-        0x0b, 250,
-        '\f', 250,
-        ' ', 250,
-        '&', 250,
-        '(', 250,
-        ')', 250,
-        ',', 250,
-        '.', 250,
-        ';', 250,
-        ']', 250,
-        '{', 250,
-        '}', 250,
-      );
+      if (lookahead == '/') ADVANCE(480);
+      if (lookahead == '\\') ADVANCE(459);
+      if (lookahead == '\t' ||
+          (0x0b <= lookahead && lookahead <= '\r') ||
+          lookahead == ' ' ||
+          lookahead == '&' ||
+          lookahead == '(' ||
+          lookahead == ')' ||
+          lookahead == ',' ||
+          lookahead == '.' ||
+          lookahead == ';' ||
+          lookahead == ']' ||
+          lookahead == '{' ||
+          lookahead == '}') ADVANCE(250);
       if (lookahead != 0 &&
           (lookahead < '\t' || '\r' < lookahead)) ADVANCE(455);
       END_STATE();
     case 456:
       ACCEPT_TOKEN(aux_sym__search_value_token1);
-      ADVANCE_MAP(
-        '/', 455,
-        ']', 250,
-        '\t', 481,
-        0x0b, 481,
-        '\f', 481,
-        ' ', 481,
-        '&', 481,
-        '(', 481,
-        ')', 481,
-        ',', 481,
-        '.', 481,
-        ';', 481,
-        '{', 481,
-        '}', 481,
-      );
+      if (lookahead == '/') ADVANCE(455);
+      if (lookahead == ']') ADVANCE(250);
+      if (lookahead == '\t' ||
+          (0x0b <= lookahead && lookahead <= '\r') ||
+          lookahead == ' ' ||
+          lookahead == '&' ||
+          lookahead == '(' ||
+          lookahead == ')' ||
+          lookahead == ',' ||
+          lookahead == '.' ||
+          lookahead == ';' ||
+          lookahead == '{' ||
+          lookahead == '}') ADVANCE(481);
       if (lookahead != 0 &&
           (lookahead < '\t' || '\r' < lookahead)) ADVANCE(454);
       END_STATE();
@@ -9211,21 +9200,18 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 459:
       ACCEPT_TOKEN(aux_sym__search_value_token1);
-      ADVANCE_MAP(
-        '\t', 250,
-        0x0b, 250,
-        '\f', 250,
-        ' ', 250,
-        '&', 250,
-        '(', 250,
-        ')', 250,
-        ',', 250,
-        '.', 250,
-        ';', 250,
-        ']', 250,
-        '{', 250,
-        '}', 250,
-      );
+      if (lookahead == '\t' ||
+          (0x0b <= lookahead && lookahead <= '\r') ||
+          lookahead == ' ' ||
+          lookahead == '&' ||
+          lookahead == '(' ||
+          lookahead == ')' ||
+          lookahead == ',' ||
+          lookahead == '.' ||
+          lookahead == ';' ||
+          lookahead == ']' ||
+          lookahead == '{' ||
+          lookahead == '}') ADVANCE(250);
       if (lookahead != 0 &&
           (lookahead < '\t' || '\r' < lookahead)) ADVANCE(455);
       END_STATE();
@@ -9261,66 +9247,57 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 464:
       ACCEPT_TOKEN(aux_sym_value_token1);
-      ADVANCE_MAP(
-        '/', 480,
-        '\\', 466,
-        ']', 250,
-        '\t', 481,
-        0x0b, 481,
-        '\f', 481,
-        ' ', 481,
-        '&', 481,
-        '(', 481,
-        ')', 481,
-        ',', 481,
-        '.', 481,
-        ';', 481,
-        '{', 481,
-        '}', 481,
-      );
+      if (lookahead == '/') ADVANCE(480);
+      if (lookahead == '\\') ADVANCE(466);
+      if (lookahead == ']') ADVANCE(250);
+      if (lookahead == '\t' ||
+          (0x0b <= lookahead && lookahead <= '\r') ||
+          lookahead == ' ' ||
+          lookahead == '&' ||
+          lookahead == '(' ||
+          lookahead == ')' ||
+          lookahead == ',' ||
+          lookahead == '.' ||
+          lookahead == ';' ||
+          lookahead == '{' ||
+          lookahead == '}') ADVANCE(481);
       if (lookahead != 0 &&
           (lookahead < '\t' || '\r' < lookahead)) ADVANCE(464);
       END_STATE();
     case 465:
       ACCEPT_TOKEN(aux_sym_value_token1);
-      ADVANCE_MAP(
-        '/', 480,
-        '\\', 476,
-        '\t', 250,
-        0x0b, 250,
-        '\f', 250,
-        ' ', 250,
-        '&', 250,
-        '(', 250,
-        ')', 250,
-        ',', 250,
-        '.', 250,
-        ';', 250,
-        ']', 250,
-        '{', 250,
-        '}', 250,
-      );
+      if (lookahead == '/') ADVANCE(480);
+      if (lookahead == '\\') ADVANCE(476);
+      if (lookahead == '\t' ||
+          (0x0b <= lookahead && lookahead <= '\r') ||
+          lookahead == ' ' ||
+          lookahead == '&' ||
+          lookahead == '(' ||
+          lookahead == ')' ||
+          lookahead == ',' ||
+          lookahead == '.' ||
+          lookahead == ';' ||
+          lookahead == ']' ||
+          lookahead == '{' ||
+          lookahead == '}') ADVANCE(250);
       if (lookahead != 0 &&
           (lookahead < '\t' || '\r' < lookahead)) ADVANCE(465);
       END_STATE();
     case 466:
       ACCEPT_TOKEN(aux_sym_value_token1);
-      ADVANCE_MAP(
-        '/', 465,
-        ']', 250,
-        '\t', 481,
-        0x0b, 481,
-        '\f', 481,
-        ' ', 481,
-        '&', 481,
-        '(', 481,
-        ')', 481,
-        ',', 481,
-        '.', 481,
-        ';', 481,
-        '{', 481,
-        '}', 481,
-      );
+      if (lookahead == '/') ADVANCE(465);
+      if (lookahead == ']') ADVANCE(250);
+      if (lookahead == '\t' ||
+          (0x0b <= lookahead && lookahead <= '\r') ||
+          lookahead == ' ' ||
+          lookahead == '&' ||
+          lookahead == '(' ||
+          lookahead == ')' ||
+          lookahead == ',' ||
+          lookahead == '.' ||
+          lookahead == ';' ||
+          lookahead == '{' ||
+          lookahead == '}') ADVANCE(481);
       if (lookahead != 0 &&
           (lookahead < '\t' || '\r' < lookahead)) ADVANCE(464);
       END_STATE();
@@ -9386,21 +9363,18 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 476:
       ACCEPT_TOKEN(aux_sym_value_token1);
-      ADVANCE_MAP(
-        '\t', 250,
-        0x0b, 250,
-        '\f', 250,
-        ' ', 250,
-        '&', 250,
-        '(', 250,
-        ')', 250,
-        ',', 250,
-        '.', 250,
-        ';', 250,
-        ']', 250,
-        '{', 250,
-        '}', 250,
-      );
+      if (lookahead == '\t' ||
+          (0x0b <= lookahead && lookahead <= '\r') ||
+          lookahead == ' ' ||
+          lookahead == '&' ||
+          lookahead == '(' ||
+          lookahead == ')' ||
+          lookahead == ',' ||
+          lookahead == '.' ||
+          lookahead == ';' ||
+          lookahead == ']' ||
+          lookahead == '{' ||
+          lookahead == '}') ADVANCE(250);
       if (lookahead != 0 &&
           (lookahead < '\t' || '\r' < lookahead)) ADVANCE(465);
       END_STATE();
@@ -9423,16 +9397,14 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '\\') ADVANCE(482);
       if (lookahead == ']') ADVANCE(250);
       if (lookahead != 0 &&
-          lookahead != '\n' &&
-          lookahead != '\r') ADVANCE(481);
+          lookahead != '\n') ADVANCE(481);
       END_STATE();
     case 482:
       ACCEPT_TOKEN(aux_sym_regex_token2);
       if (lookahead == '/' ||
           lookahead == ']') ADVANCE(250);
       if (lookahead != 0 &&
-          lookahead != '\n' &&
-          lookahead != '\r') ADVANCE(481);
+          lookahead != '\n') ADVANCE(481);
       END_STATE();
     case 483:
       ACCEPT_TOKEN(anon_sym_SLASH);

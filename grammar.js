@@ -604,8 +604,8 @@ export default grammar({
       // If the closing slash is missing, recover before the bracket so the
       // next declaration keeps its own name and expression.
       return choice(
-        token(prec(1, seq('/', repeat(choice(seq(escapeChar, /[^\r\n]/), /[^\/\\\r\n]/)), '/'))),
-        seq(token(/\/[^\/\r\n\]]*/), token.immediate('/'))
+        token(prec(1, seq('/', repeat(choice(seq(escapeChar, /[^\n]/), /[^\/\\\n]/)), '/'))),
+        seq(token(/\/[^\/\n\]]*/), token.immediate('/'))
       );
     },
 

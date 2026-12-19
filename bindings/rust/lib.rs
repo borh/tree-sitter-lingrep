@@ -39,6 +39,11 @@ mod tests {
     fn incomplete_search_recovers_at_the_end_of_the_operand() {
         let mut parser = tree_sitter::Parser::new();
         parser.set_language(&LANGUAGE.into()).unwrap();
+        for (line_break, invalid) in [("\r", false), ("\n", true), ("\r\n", true)] {
+            let source = format!("p := [lemma ~ /a{line_break}b/].");
+            let tree = parser.parse(&source, None).unwrap();
+            assert_eq!(tree.root_node().has_error(), invalid, "{source:?}");
+        }
         let source = "p := [lemma ~ /broken].\nq := [lemma ~ /fine/].\nr := [].";
         let tree = parser.parse(source, None).unwrap();
         let root = tree.root_node();
