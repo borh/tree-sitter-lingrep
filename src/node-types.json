@@ -271,6 +271,16 @@
     "type": "annotation_test",
     "named": true,
     "fields": {
+      "exclude": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "!=",
+            "named": false
+          }
+        ]
+      },
       "key": {
         "multiple": false,
         "required": true,
@@ -893,6 +903,16 @@
           },
           {
             "type": "span_layer_name",
+            "named": true
+          }
+        ]
+      },
+      "polarity": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "relation_negation",
             "named": true
           }
         ]
@@ -3753,6 +3773,20 @@
             "named": true
           }
         ]
+      },
+      "parent_label": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "metadata_string",
+            "named": true
+          }
+        ]
       }
     }
   },
@@ -4295,6 +4329,10 @@
   },
   {
     "type": "<",
+    "named": false
+  },
+  {
+    "type": "<-",
     "named": false
   },
   {

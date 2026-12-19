@@ -730,13 +730,19 @@ export default grammar({
 
     span_constraint: $ => seq(
       'span', '(', field('layer', choice($.span_layer_name, $.metadata_string)), ',',
-      field('operand', $.span_operand), repeat(seq(
-        choice('->', seq('-[', field('edge_label', $.metadata_string), ']->')),
-        field('operand', $.span_operand)
-      )), ')'
+      field('operand', $.span_operand),
+      choice(
+        repeat(seq(
+          choice('->', seq('-[', field('edge_label', $.metadata_string), ']->')),
+          field('operand', $.span_operand)
+        )),
+        seq('<-', '@', field('parent_label', choice($.identifier, $.metadata_string)), '->',
+          field('operand', $.span_operand))
+      ), ')'
     ),
 
     document_relation_constraint: $ => seq(
+      optional(field('polarity', $.relation_negation)),
       'relation', '(', field('layer', choice($.span_layer_name, $.metadata_string)), ',',
       field('source', $._document_relation_endpoint), '-[',
       field('label', choice($.metadata_string, $.any_relation)),
@@ -775,7 +781,7 @@ export default grammar({
     ),
 
     annotation_test: $ => seq(
-      field('key', $.span_layer_name), '=', field('value', choice($.metadata_string, $.identifier, $.metadata_number))
+      field('key', $.span_layer_name), choice('=', field('exclude', '!=')), field('value', choice($.metadata_string, $.identifier, $.metadata_number))
     ),
 
     // `$a < $b < $c` requires each named node to precede the next in

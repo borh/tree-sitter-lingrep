@@ -5111,50 +5111,97 @@
           }
         },
         {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "CHOICE",
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "SEQ",
                 "members": [
                   {
-                    "type": "STRING",
-                    "value": "->"
-                  },
-                  {
-                    "type": "SEQ",
+                    "type": "CHOICE",
                     "members": [
                       {
                         "type": "STRING",
-                        "value": "-["
+                        "value": "->"
                       },
                       {
-                        "type": "FIELD",
-                        "name": "edge_label",
-                        "content": {
-                          "type": "SYMBOL",
-                          "name": "metadata_string"
-                        }
+                        "type": "SEQ",
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "-["
+                          },
+                          {
+                            "type": "FIELD",
+                            "name": "edge_label",
+                            "content": {
+                              "type": "SYMBOL",
+                              "name": "metadata_string"
+                            }
+                          },
+                          {
+                            "type": "STRING",
+                            "value": "]->"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "operand",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "span_operand"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "<-"
+                },
+                {
+                  "type": "STRING",
+                  "value": "@"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "parent_label",
+                  "content": {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "identifier"
                       },
                       {
-                        "type": "STRING",
-                        "value": "]->"
+                        "type": "SYMBOL",
+                        "name": "metadata_string"
                       }
                     ]
                   }
-                ]
-              },
-              {
-                "type": "FIELD",
-                "name": "operand",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "span_operand"
+                },
+                {
+                  "type": "STRING",
+                  "value": "->"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "operand",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "span_operand"
+                  }
                 }
-              }
-            ]
-          }
+              ]
+            }
+          ]
         },
         {
           "type": "STRING",
@@ -5165,6 +5212,22 @@
     "document_relation_constraint": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "polarity",
+              "content": {
+                "type": "SYMBOL",
+                "name": "relation_negation"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
         {
           "type": "STRING",
           "value": "relation"
@@ -5590,8 +5653,21 @@
           }
         },
         {
-          "type": "STRING",
-          "value": "="
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "="
+            },
+            {
+              "type": "FIELD",
+              "name": "exclude",
+              "content": {
+                "type": "STRING",
+                "value": "!="
+              }
+            }
+          ]
         },
         {
           "type": "FIELD",

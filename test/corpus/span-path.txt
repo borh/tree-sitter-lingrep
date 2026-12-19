@@ -51,3 +51,64 @@ q := (?<word> []+) where span(sudachi.c, $word.whole).
           capture: (capture_reference
             name: (identifier))
           position: (identifier))))))
+
+==================
+Sisters, excluded properties and absent document relations
+==================
+pair := (?<s> []) []* (?<o> []) where span(npcmj.phrase, $s.head[feature="function=SBJ"] <- @"IP-MAT" -> $o.head[feature!="function=SBJ"]).
+missing := (?<p> []) where not relation(pas, $p.head -["ガ"]-> _).
+---
+
+(source_file
+  (pattern_definition
+    name: (identifier)
+    pattern: (pattern_sequence
+      (named_group
+        name: (identifier)
+        pattern: (node_pattern))
+      (quantified_pattern
+        (node_pattern)
+        (quantifier))
+      (named_group
+        name: (identifier)
+        pattern: (node_pattern)))
+    where: (where_clause
+      constraint: (span_constraint
+        layer: (span_layer_name
+          (identifier)
+          (identifier))
+        operand: (span_operand
+          capture: (capture_reference
+            name: (identifier))
+          position: (identifier)
+          (annotation_selector
+            property: (annotation_test
+              key: (span_layer_name
+                (identifier))
+              value: (metadata_string))))
+        parent_label: (metadata_string)
+        operand: (span_operand
+          capture: (capture_reference
+            name: (identifier))
+          position: (identifier)
+          (annotation_selector
+            property: (annotation_test
+              key: (span_layer_name
+                (identifier))
+              value: (metadata_string)))))))
+  (pattern_definition
+    name: (identifier)
+    pattern: (named_group
+      name: (identifier)
+      pattern: (node_pattern))
+    where: (where_clause
+      constraint: (document_relation_constraint
+        polarity: (relation_negation)
+        layer: (span_layer_name
+          (identifier))
+        source: (span_operand
+          capture: (capture_reference
+            name: (identifier))
+          position: (identifier))
+        label: (metadata_string)
+        target: (anonymous_dependency_node)))))
