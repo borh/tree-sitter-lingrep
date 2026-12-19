@@ -81,20 +81,22 @@ missing := (?<p> []) where not relation(pas, $p.head -["ガ"]-> _).
           capture: (capture_reference
             name: (identifier))
           position: (identifier)
-          (annotation_selector
-            property: (annotation_test
+          (span_selector
+            property: (span_property_test
               key: (span_layer_name
                 (identifier))
+              operator: (attribute_operator)
               value: (metadata_string))))
         parent_label: (metadata_string)
         operand: (span_operand
           capture: (capture_reference
             name: (identifier))
           position: (identifier)
-          (annotation_selector
-            property: (annotation_test
+          (span_selector
+            property: (span_property_test
               key: (span_layer_name
                 (identifier))
+              operator: (attribute_operator)
               value: (metadata_string)))))))
   (pattern_definition
     name: (identifier)
@@ -112,3 +114,64 @@ missing := (?<p> []) where not relation(pas, $p.head -["ガ"]-> _).
           position: (identifier))
         label: (metadata_string)
         target: (anonymous_dependency_node)))))
+
+==================
+Span selectors search single entries and intersect exact sets
+==================
+set ROLE := {function=SBJ, function=OB1}.
+pair := a:[] b:[] where span(phrase, $a.head[feature in @ROLE & feature !~ /\Acovert=\S+ \*T\*\z/] <- @S -> $b.head[memo ~ "reported" & head_source not in {derived, "unknown"}]).
+---
+
+(source_file
+  (set_definition
+    name: (identifier)
+    members: (value_set
+      (value)
+      (value)))
+  (pattern_definition
+    name: (identifier)
+    pattern: (pattern_sequence
+      (named_group
+        name: (identifier)
+        pattern: (node_pattern))
+      (named_group
+        name: (identifier)
+        pattern: (node_pattern)))
+    where: (where_clause
+      constraint: (span_constraint
+        layer: (span_layer_name
+          (identifier))
+        operand: (span_operand
+          capture: (capture_reference
+            name: (identifier))
+          position: (identifier)
+          (span_selector
+            property: (span_property_test
+              key: (span_layer_name
+                (identifier))
+              operator: (attribute_operator)
+              set: (set_reference
+                name: (identifier)))
+            property: (span_property_test
+              key: (span_layer_name
+                (identifier))
+              operator: (attribute_operator)
+              value: (regex))))
+        parent_label: (identifier)
+        operand: (span_operand
+          capture: (capture_reference
+            name: (identifier))
+          position: (identifier)
+          (span_selector
+            property: (span_property_test
+              key: (span_layer_name
+                (identifier))
+              operator: (attribute_operator)
+              value: (metadata_string))
+            property: (span_property_test
+              key: (span_layer_name
+                (identifier))
+              operator: (attribute_operator)
+              values: (span_value_set
+                (identifier)
+                (metadata_string)))))))))

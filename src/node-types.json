@@ -271,16 +271,6 @@
     "type": "annotation_test",
     "named": true,
     "fields": {
-      "exclude": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "!=",
-            "named": false
-          }
-        ]
-      },
       "key": {
         "multiple": false,
         "required": true,
@@ -3849,7 +3839,114 @@
       "required": false,
       "types": [
         {
-          "type": "annotation_selector",
+          "type": "span_selector",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "span_property_test",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "span_layer_name",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "attribute_operator",
+            "named": true
+          }
+        ]
+      },
+      "set": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "set_reference",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "metadata_number",
+            "named": true
+          },
+          {
+            "type": "metadata_string",
+            "named": true
+          },
+          {
+            "type": "regex",
+            "named": true
+          }
+        ]
+      },
+      "values": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "span_value_set",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "span_selector",
+    "named": true,
+    "fields": {
+      "property": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "span_property_test",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "span_value_set",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "metadata_number",
+          "named": true
+        },
+        {
+          "type": "metadata_string",
           "named": true
         }
       ]

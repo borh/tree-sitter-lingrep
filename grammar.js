@@ -761,7 +761,7 @@ export default grammar({
       field('capture', $.capture_reference),
       optional(seq('.', field('position', $.identifier))),
       optional(seq('@', field('label', choice($.identifier, $.metadata_string)))),
-      optional($.annotation_selector)
+      optional($.span_selector)
     ),
 
     same_entity_constraint: $ => seq(
@@ -776,13 +776,26 @@ export default grammar({
       'alternate', '(', field('capture', $.capture_reference), ',', $.annotation_selector, ')'
     ),
 
-    annotation_selector: $ => seq(
-      '[', field('property', $.annotation_test), repeat(seq('&', field('property', $.annotation_test))), ']'
-    ),
+    annotation_selector: $ => selector($.annotation_test),
+    span_selector: $ => selector($.span_property_test),
+
+    _annotation_value: $ => choice($.metadata_string, $.identifier, $.metadata_number),
 
     annotation_test: $ => seq(
-      field('key', $.span_layer_name), choice('=', field('exclude', '!=')), field('value', choice($.metadata_string, $.identifier, $.metadata_number))
+      field('key', $.span_layer_name), '=', field('value', $._annotation_value)
     ),
+
+    span_property_test: $ => seq(
+      field('key', $.span_layer_name),
+      choice(
+        seq(field('operator', alias($._scalar_attribute_operator, $.attribute_operator)),
+          field('value', choice($._annotation_value, $.regex))),
+        seq(field('operator', alias($._set_attribute_operator, $.attribute_operator)),
+          setOperand($, $.span_value_set))
+      )
+    ),
+
+    span_value_set: $ => seq('{', commaSep1($._annotation_value), '}'),
 
     // `$a < $b < $c` requires each named node to precede the next in
     // sentence order.
@@ -983,8 +996,12 @@ function keyed($, key, ...value) {
   return seq(field('key', alias(key, $.identifier)), ':', ...value);
 }
 
-function setOperand($) {
-  return choice(field('values', $.value_set), field('set', $.set_reference));
+function selector(test) {
+  return seq('[', field('property', test), repeat(seq('&', field('property', test))), ']');
+}
+
+function setOperand($, values = $.value_set) {
+  return choice(field('values', values), field('set', $.set_reference));
 }
 
 function lookaround($, keyword) {

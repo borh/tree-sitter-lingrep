@@ -32,10 +32,11 @@ noun := (?<w> []) where alternate($w, [lemma="北" & juman.posid=6]).
           capture: (capture_reference
             name: (identifier))
           position: (identifier)
-          (annotation_selector
-            property: (annotation_test
+          (span_selector
+            property: (span_property_test
               key: (span_layer_name
                 (identifier))
+              operator: (attribute_operator)
               value: (metadata_string)))))))
   (pattern_definition
     name: (identifier)

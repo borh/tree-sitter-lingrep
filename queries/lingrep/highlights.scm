@@ -228,7 +228,11 @@
 (entity_membership_kind) @constant.builtin
 
 (annotation_test key: (span_layer_name) @property)
-(annotation_test ["=" "!="] @operator)
+(annotation_test "=" @operator)
+(span_property_test key: (span_layer_name) @property)
+(span_property_test operator: _ @operator)
+(span_property_test value: (identifier) @constant)
+(span_value_set (identifier) @constant)
 (annotation_test value: (identifier) @constant)
 ((tree_source layer: (span_layer_name) @constant.builtin)
  (#any-of? @constant.builtin "word" "bunsetsu"))

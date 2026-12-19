@@ -7,7 +7,6 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const tokenFields = new Set([
-  'annotation_test.exclude',
   'focused_dependency.incoming',
   'path_repeat.operator',
   'path_step.inverse',
